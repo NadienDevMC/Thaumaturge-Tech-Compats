@@ -15,6 +15,10 @@
     {
       "type": "thaumaturgetechcompats:feature_enabled",
       "feature": "voidminers_magical_solar_thaumium"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "solar_panel.thaumium"
     }
   ],
   "category": "thaumaturgetechcompats:void_miners",

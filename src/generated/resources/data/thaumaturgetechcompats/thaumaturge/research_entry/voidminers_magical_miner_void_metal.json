@@ -23,6 +23,10 @@
     {
       "type": "thaumaturgetechcompats:feature_enabled",
       "feature": "voidminers_magical_miner_thaumium"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_miner.void_metal"
     }
   ],
   "category": "thaumaturgetechcompats:void_miners",

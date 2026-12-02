@@ -1,6 +1,7 @@
 package nadiendev.ThaumaturgeTechCompats.compats.voidminers;
 
 import nadiendev.ThaumaturgeTechCompats.nodepower.NodeSourceKind;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.common.energy.SolarEnergyStorage;
 import nadiendev.voidminersremastered.config.SolarConfigLoader;
 import nadiendev.voidminersremastered.world.block.entity.HaltReason;
@@ -55,6 +56,10 @@ public class MagicalSolarBlockEntity extends SolarControllerBE {
             return;
         }
         lastTick = time;
+        if (!FeatureConfig.isEnabled("solar_panel." + tier().id())) {
+            producing = false;
+            return;
+        }
         if (getStructure() == null) {
             setup(structure, name);
         }

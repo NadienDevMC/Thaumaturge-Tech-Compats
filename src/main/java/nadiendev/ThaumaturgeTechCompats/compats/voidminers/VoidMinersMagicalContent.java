@@ -94,6 +94,14 @@ public class VoidMinersMagicalContent implements DataProvider {
         return conditions;
     }
 
+    private static JsonArray withFeature(JsonArray conditions, VoidMinersMagicalTier tier, boolean solar) {
+        JsonObject condition = new JsonObject();
+        condition.addProperty("type", VOID_MINERS + ":feature_enabled");
+        condition.addProperty("feature", (solar ? "solar_panel." : "void_miner.") + tier.id());
+        conditions.add(condition);
+        return conditions;
+    }
+
     private static JsonArray upgradeConditions(VoidMinersMagicalTier tier, boolean solar) {
         JsonArray conditions = conditions(tier, solar);
         for (VoidMinersMagicalTier current = tier; current != null; current = current.previous()) {
@@ -154,7 +162,7 @@ public class VoidMinersMagicalContent implements DataProvider {
         }
         JsonObject json = ContentJson.infusion(aspects(tier, solar), ContentJson.item(catalyst), components,
                 2 + tier.ordinal() * 2, MOD + ":" + entryName(tier, solar), MOD + ":" + block(tier, solar));
-        json.add("neoforge:conditions", conditions(tier, solar));
+        json.add("neoforge:conditions", withFeature(conditions(tier, solar), tier, solar));
         return json;
     }
 
@@ -181,7 +189,7 @@ public class VoidMinersMagicalContent implements DataProvider {
         key.add("F", ContentJson.item(previous == null ? VOID_MINERS + ":frame_base" : MOD + ":" + frame(previous, solar)));
         JsonObject json = ContentJson.arcaneShaped(key, ContentJson.strings("POP", "OFO", "POP"),
                 MOD + ":" + entryName(tier, solar), 30 + tier.ordinal() * 20, MOD + ":" + frame(tier, solar));
-        json.add("neoforge:conditions", conditions(tier, solar));
+        json.add("neoforge:conditions", withFeature(conditions(tier, solar), tier, solar));
         return json;
     }
 
@@ -193,7 +201,7 @@ public class VoidMinersMagicalContent implements DataProvider {
         key.add("U", ContentJson.item(previous == null ? upgrade.base() : MOD + ":" + upgrade.blockName(previous)));
         JsonObject json = ContentJson.arcaneShaped(key, ContentJson.strings(" M ", "PUP", " M "),
                 MOD + ":" + tier.upgradesEntry(solar), 20 + tier.ordinal() * 15, MOD + ":" + upgrade.blockName(tier));
-        json.add("neoforge:conditions", upgradeConditions(tier, solar));
+        json.add("neoforge:conditions", withFeature(upgradeConditions(tier, solar), tier, solar));
         return json;
     }
 
@@ -207,7 +215,7 @@ public class VoidMinersMagicalContent implements DataProvider {
         }
         MagicalUpgrade icon = MagicalUpgrade.of(solar).get(0);
         JsonObject json = new JsonObject();
-        json.add("neoforge:conditions", upgradeConditions(tier, solar));
+        json.add("neoforge:conditions", withFeature(upgradeConditions(tier, solar), tier, solar));
         json.addProperty("category", TechCategory.CATEGORY_ID);
         json.addProperty("name", "research." + MOD + "." + name + ".title");
         json.add("parents", ContentJson.strings(parents));
@@ -273,7 +281,7 @@ public class VoidMinersMagicalContent implements DataProvider {
     private static JsonObject entry(VoidMinersMagicalTier tier, boolean solar) {
         String name = entryName(tier, solar);
         JsonObject json = new JsonObject();
-        json.add("neoforge:conditions", conditions(tier, solar));
+        json.add("neoforge:conditions", withFeature(conditions(tier, solar), tier, solar));
         json.addProperty("category", TechCategory.CATEGORY_ID);
         json.addProperty("name", "research." + MOD + "." + name + ".title");
         json.add("parents", ContentJson.strings(parents(tier, solar)));

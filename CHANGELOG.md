@@ -1,5 +1,20 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.8-1.21.1] 02/12/2026 16:13
+
+### Additions
+- The magical Void Miners tiers (thaumium, alchemical brass, void metal) now have on/off switches in `voidminers-features.json5` (`void_miner.<tier>` and `solar_panel.<tier>`). A disabled tier is hidden from the creative tab and stops working.
+
+### Fixes
+-
+
+### Changes
+- Adapted the Void Miners compat to Void Miners 4.0.0, which is now required.
+
+### Lineas de codigo cambiadas
++204 −16
+
+
 ## 🚀 [1.0.7-1.21.1] 27/11/2026 22:46
 
 ### Additions

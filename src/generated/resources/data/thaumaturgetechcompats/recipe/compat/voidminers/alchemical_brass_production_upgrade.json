@@ -27,6 +27,10 @@
     {
       "type": "thaumaturgetechcompats:feature_enabled",
       "feature": "voidminers_magical_miner_upgrades_thaumium"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_miner.alchemical_brass"
     }
   ],
   "type": "thaumaturge:arcane_workbench_shaped",
