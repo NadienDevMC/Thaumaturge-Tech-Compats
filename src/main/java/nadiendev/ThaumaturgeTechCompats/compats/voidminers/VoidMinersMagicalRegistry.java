@@ -1,6 +1,7 @@
 package nadiendev.ThaumaturgeTechCompats.compats.voidminers;
 
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -35,7 +36,7 @@ public final class VoidMinersMagicalRegistry {
                 DeferredBlock<MagicalFrameBlock> frame = BLOCKS.registerBlock(tier.minerFrameBlock(), properties -> new MagicalFrameBlock(properties, tier), () -> frameProperties());
                 MINERS.put(tier, miner);
                 MINER_FRAMES.put(tier, frame);
-                addItem(tier, tier.minerBlock(), miner);
+                declareFeature("void_miner." + tier.id(), addItem(tier, tier.minerBlock(), miner));
                 addItem(tier, tier.minerFrameBlock(), frame);
             }
             if (VoidMinersMagicalIntegration.solarTierEnabled(tier)) {
@@ -43,7 +44,7 @@ public final class VoidMinersMagicalRegistry {
                 DeferredBlock<MagicalFrameBlock> frame = BLOCKS.registerBlock(tier.solarFrameBlock(), properties -> new MagicalFrameBlock(properties, tier), () -> frameProperties());
                 SOLARS.put(tier, solar);
                 SOLAR_FRAMES.put(tier, frame);
-                addItem(tier, tier.solarBlock(), solar);
+                declareFeature("solar_panel." + tier.id(), addItem(tier, tier.solarBlock(), solar));
                 addItem(tier, tier.solarFrameBlock(), frame);
             }
             registerUpgrades(tier, false, VoidMinersMagicalIntegration.minerUpgradesEnabled(tier));
@@ -65,8 +66,15 @@ public final class VoidMinersMagicalRegistry {
         }
     }
 
-    private static void addItem(VoidMinersMagicalTier tier, String name, DeferredBlock<? extends Block> block) {
-        ITEM_LIST.add(ITEMS.registerItem(name, properties -> new MagicalTierItem(block.get(), properties.useBlockDescriptionPrefix().rarity(tier.rarity()), tier)));
+    private static void declareFeature(String key, DeferredItem<Item> item) {
+        FeatureConfig.declare(key);
+        FeatureConfig.bind(item, key);
+    }
+
+    private static DeferredItem<Item> addItem(VoidMinersMagicalTier tier, String name, DeferredBlock<? extends Block> block) {
+        DeferredItem<Item> item = ITEMS.registerItem(name, properties -> new MagicalTierItem(block.get(), properties.useBlockDescriptionPrefix().rarity(tier.rarity()), tier));
+        ITEM_LIST.add(item);
+        return item;
     }
 
     private static BlockBehaviour.Properties controllerProperties() {

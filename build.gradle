@@ -81,6 +81,14 @@ repositories {
     mavenCentral()
 
     maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+        content {
+            includeGroup 'com.github.NadienDevMC'
+        }
+    }
+
+    maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com/'
         content {
@@ -185,7 +193,8 @@ dependencies {
     compileOnly("com.mrbysco.forcecraft:ForceCraft-26.1.2:${forcecraft_version}") { transitive = false }
     runtimeOnly("com.mrbysco.forcecraft:ForceCraft-26.1.2:${forcecraft_version}") { transitive = false }
 
-    implementation "curse.maven:void-miners-remastered-${voidminers_project_id}:${voidminers_version_id}"
+    // Void Miners Remastered (JitPack)
+    implementation("com.github.NadienDevMC:Void-Miners-Remastered:${voidminers_jitpack_version}") { transitive = false }
 
     implementation "curse.maven:botania-revived-${botania_project_id}:${botania_version_id}"
 
