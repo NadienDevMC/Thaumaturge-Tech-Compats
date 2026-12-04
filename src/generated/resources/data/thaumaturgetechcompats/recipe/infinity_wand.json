@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    }
+  ],
   "type": "avaritia:shaped_table",
   "key": {
     "C": "avaritia:crystal_matrix_ingot",

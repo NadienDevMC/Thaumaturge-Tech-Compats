@@ -1,7 +1,9 @@
 package nadiendev.ThaumaturgeTechCompats.datagen.provider;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import nadiendev.ThaumaturgeTechCompats.tiercontent.ContentJson;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -34,12 +36,42 @@ public class HaloItemModelProvider implements DataProvider {
         for (String neutroniumItem : NEUTRONIUM_ITEMS) {
             tasks.add(save(cache, neutroniumItem, neutroniumItem.endsWith("_rod") ? "minecraft:item/handheld" : "minecraft:item/generated", NEUTRONIUM_HALO_COLOR, 6, false, "avaritia:misc/halo_noise"));
         }
+        tasks.add(haloModel(cache, 3));
+        tasks.add(haloModel(cache, 4));
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
     @Override
     public String getName() {
         return "Thaumaturge Tech Compats halo item models";
+    }
+
+    /** Our halo, drawn size pixels past each side of the item, behind it. */
+    private CompletableFuture<?> haloModel(CachedOutput cache, int size) {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", ThaumaturgeTechCompats.MOD_ID + ":item/halo/halo");
+
+        float scale = (16 + 2 * size) / 16.0F;
+        JsonObject gui = new JsonObject();
+        gui.add("translation", vector(0, 0, -2));
+        gui.add("scale", vector(scale, scale, scale));
+        JsonObject display = new JsonObject();
+        display.add("gui", gui);
+
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:item/generated");
+        model.add("textures", textures);
+        model.add("display", display);
+        return DataProvider.saveStable(cache, model, output.getOutputFolder()
+                .resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/halo/halo_" + size + ".json"));
+    }
+
+    private static JsonArray vector(float x, float y, float z) {
+        JsonArray array = new JsonArray();
+        array.add(x);
+        array.add(y);
+        array.add(z);
+        return array;
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String item, String parent, int color, int size, boolean pulse) {
@@ -54,17 +86,7 @@ public class HaloItemModelProvider implements DataProvider {
         model.addProperty("parent", parent);
         model.add("textures", textures);
 
-        JsonObject halo = new JsonObject();
-        halo.addProperty("type", "avaritia:halo");
-        halo.addProperty("color", color);
-        halo.addProperty("model", ThaumaturgeTechCompats.MOD_ID + ":item/" + item);
-        halo.addProperty("pulse", pulse);
-        halo.addProperty("size", size);
-        halo.addProperty("texture", haloTexture);
-
-        JsonObject definition = new JsonObject();
-        definition.add("model", halo);
-        definition.addProperty("oversized_in_gui", true);
+        JsonObject definition = ContentJson.haloDefinition(item, color, size, pulse, haloTexture);
 
         Path assets = output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID);
         return CompletableFuture.allOf(

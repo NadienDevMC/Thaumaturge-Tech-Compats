@@ -1,11 +1,35 @@
 {
   "model": {
-    "type": "avaritia:halo",
-    "color": -6233857,
-    "model": "thaumaturgetechcompats:item/akashic_record",
-    "pulse": false,
-    "size": 3,
-    "texture": "avaritia:misc/halo"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "thaumaturgetechcompats:item/halo/halo_3",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -6233857
+                }
+              ]
+            },
+            {
+              "type": "minecraft:model",
+              "model": "thaumaturgetechcompats:item/akashic_record"
+            }
+          ]
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "thaumaturgetechcompats:item/akashic_record"
+    },
+    "property": "minecraft:display_context"
   },
   "oversized_in_gui": true
 }

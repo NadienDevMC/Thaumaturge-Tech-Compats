@@ -22,7 +22,9 @@ public enum EdibleKind {
     GOGGLES(16, MobEffects.NIGHT_VISION),
     INGOT(64, MobEffects.ABSORPTION),
     GEM(64, MobEffects.NIGHT_VISION),
-    DOOR(64, MobEffects.RESISTANCE);
+    DOOR(64, MobEffects.RESISTANCE),
+    /** Everything else: food value only. */
+    OTHER(64);
 
     /** Base duration in ticks (30 s) and extra ticks per tier (15 s). */
     private static final int BASE_TICKS = 600;

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    }
+  ],
   "type": "thaumaturge:dust_trigger_multiblock",
   "blueprint": "thaumaturgetechcompats:matrix_alchemical_furnace",
   "research": {

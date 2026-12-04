@@ -1,6 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
-  "crystals": [],
+  "crystals": [
+    
+  ],
   "key": {
     "I": "avaritia:crystal_matrix_ingot",
     "P": "thaumaturgetechcompats:matrix_plate"

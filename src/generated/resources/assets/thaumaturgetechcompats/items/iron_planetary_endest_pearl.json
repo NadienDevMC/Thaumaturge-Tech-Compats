@@ -1,11 +1,35 @@
 {
   "model": {
-    "type": "avaritia:halo",
-    "color": -872415232,
-    "model": "thaumaturgetechcompats:item/iron_planetary_endest_pearl",
-    "pulse": false,
-    "size": 4,
-    "texture": "avaritia:misc/halo"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "thaumaturgetechcompats:item/halo/halo_4",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -872415232
+                }
+              ]
+            },
+            {
+              "type": "minecraft:model",
+              "model": "thaumaturgetechcompats:item/iron_planetary_endest_pearl"
+            }
+          ]
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "thaumaturgetechcompats:item/iron_planetary_endest_pearl"
+    },
+    "property": "minecraft:display_context"
   },
   "oversized_in_gui": true
 }

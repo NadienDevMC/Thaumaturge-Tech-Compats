@@ -1,6 +1,6 @@
 # Thaumaturge Tech Compats
 
-Avaritia content for **Thaumaturge**, ported from the Thaumcraft compat of the original Avaritia, for NeoForge 1.21.1 on top of **Re:Avaritia**.
+Avaritia content for **Thaumaturge**, ported from the Thaumcraft compat of the original Avaritia, with optional **Re:Avaritia** integration.
 
 ## Features
 
@@ -13,9 +13,10 @@ Avaritia content for **Thaumaturge**, ported from the Thaumcraft compat of the o
 
 ## Requirements
 
-* NeoForge for Minecraft 1.21.1
+* NeoForge for Minecraft 26.1.2
 * Thaumaturge
-* Re:Avaritia
+
+Re:Avaritia is optional: without it, its tiers and content are hidden.
 
 ## Branches
 

@@ -237,9 +237,9 @@ dependencies {
     compileOnly "curse.maven:solar-generation-${solargeneration_project_id}:${solargeneration_version_id}"
     runtimeOnly "curse.maven:solar-generation-${solargeneration_project_id}:${solargeneration_version_id}"
 
-    // Mekanism Version Locked (community build of Mekanism for 26.1.2, no Maven of its own)
-    compileOnly "curse.maven:mekanism-version-locked-${mekanismlocked_project_id}:${mekanismlocked_version_id}"
-    runtimeOnly "curse.maven:mekanism-version-locked-${mekanismlocked_project_id}:${mekanismlocked_version_id}"
+    // Modern Mekanism (own mod, 26.1.2 build of Mekanism)
+    compileOnly "curse.maven:modern-mekanism-${modernmekanism_project_id}:${modernmekanism_version_id}"
+    runtimeOnly "curse.maven:modern-mekanism-${modernmekanism_project_id}:${modernmekanism_version_id}"
 
     // edivadlib (library required by solar generation)
     compileOnly "curse.maven:edivadlib-${edivadlib_project_id}:${edivadlib_version_id}"
@@ -382,3 +382,5 @@ mavenPublishing {
         }
     }
 }
+
+apply from: 'gradle/avaritia-gate.gradle'

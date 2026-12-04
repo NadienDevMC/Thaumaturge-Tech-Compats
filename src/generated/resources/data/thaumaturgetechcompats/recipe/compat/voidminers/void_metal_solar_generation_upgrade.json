@@ -37,7 +37,7 @@
       "feature": "voidminers_magical_solar_upgrades_thaumium"
     },
     {
-      "type": "voidminersremastered:feature_enabled",
+      "type": "thaumaturgetechcompats:voidminers_feature_enabled",
       "feature": "solar_panel.void_metal"
     }
   ],

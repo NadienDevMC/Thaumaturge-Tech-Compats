@@ -42,7 +42,67 @@ public final class ContentJson {
         return CompletableFuture.allOf(saved, DataProvider.saveStable(cache, definition, definitionPath));
     }
 
-    /** Flat item with an Avaritia halo: a plain generated model plus an item definition of type avaritia:halo. */
+    private static final Pattern AVARITIA_HALO = Pattern.compile("(^|_)(matrix|neutronium|neutron|infinity|blaze_cube)(_|$)");
+
+    /** Items of an Avaritia tier keep the Avaritia halo; the rest use our own, which works without Re:Avaritia. */
+    public static JsonObject haloDefinition(String name, int color, int size, boolean pulse, String texture) {
+        String itemModel = MOD + ":item/" + name;
+        JsonObject definition = new JsonObject();
+        if (AVARITIA_HALO.matcher(name).find()) {
+            JsonObject halo = new JsonObject();
+            halo.addProperty("type", "avaritia:halo");
+            halo.addProperty("color", color);
+            halo.addProperty("model", itemModel);
+            halo.addProperty("pulse", pulse);
+            halo.addProperty("size", size);
+            halo.addProperty("texture", texture);
+            definition.add("model", halo);
+        } else {
+            definition.add("model", ownHalo(itemModel, color, size));
+        }
+        definition.addProperty("oversized_in_gui", true);
+        return definition;
+    }
+
+    /** In inventories, a tinted flat halo model behind the item; elsewhere, only the item. */
+    private static JsonObject ownHalo(String itemModel, int color, int size) {
+        JsonObject tint = new JsonObject();
+        tint.addProperty("type", "minecraft:constant");
+        tint.addProperty("value", color);
+        JsonArray tints = new JsonArray();
+        tints.add(tint);
+        JsonObject halo = model(MOD + ":item/halo/halo_" + size);
+        halo.add("tints", tints);
+
+        JsonArray layers = new JsonArray();
+        layers.add(halo);
+        layers.add(model(itemModel));
+        JsonObject composite = new JsonObject();
+        composite.addProperty("type", "minecraft:composite");
+        composite.add("models", layers);
+
+        JsonObject gui = new JsonObject();
+        gui.addProperty("when", "gui");
+        gui.add("model", composite);
+        JsonArray cases = new JsonArray();
+        cases.add(gui);
+
+        JsonObject select = new JsonObject();
+        select.addProperty("type", "minecraft:select");
+        select.addProperty("property", "minecraft:display_context");
+        select.add("cases", cases);
+        select.add("fallback", model(itemModel));
+        return select;
+    }
+
+    private static JsonObject model(String id) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "minecraft:model");
+        json.addProperty("model", id);
+        return json;
+    }
+
+    /** Flat item with a halo: a plain generated model plus its item definition. */
     public static CompletableFuture<?> haloItem(PackOutput output, CachedOutput cache, String name, int color, int size, boolean pulse) {
         JsonObject textures = new JsonObject();
         textures.addProperty("layer0", MOD + ":item/" + name);
@@ -50,16 +110,7 @@ public final class ContentJson {
         model.addProperty("parent", "minecraft:item/generated");
         model.add("textures", textures);
 
-        JsonObject halo = new JsonObject();
-        halo.addProperty("type", "avaritia:halo");
-        halo.addProperty("color", color);
-        halo.addProperty("model", MOD + ":item/" + name);
-        halo.addProperty("pulse", pulse);
-        halo.addProperty("size", size);
-        halo.addProperty("texture", "avaritia:misc/halo");
-        JsonObject definition = new JsonObject();
-        definition.add("model", halo);
-        definition.addProperty("oversized_in_gui", true);
+        JsonObject definition = haloDefinition(name, color, size, pulse, "avaritia:misc/halo");
 
         Path assets = output.getOutputFolder().resolve("assets/" + MOD);
         return CompletableFuture.allOf(
