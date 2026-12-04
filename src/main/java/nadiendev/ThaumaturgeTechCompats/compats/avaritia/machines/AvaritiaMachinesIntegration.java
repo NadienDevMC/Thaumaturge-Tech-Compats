@@ -1,6 +1,7 @@
 package nadiendev.ThaumaturgeTechCompats.compats.avaritia.machines;
 
 import committee.nova.mods.avaritia.init.registry.ModTileEntities;
+import nadiendev.ThaumaturgeTechCompats.config.AvaritiaContent;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -22,7 +23,7 @@ public final class AvaritiaMachinesIntegration {
     }
 
     public static boolean enabled() {
-        return CompatToggles.enabled(TOGGLE);
+        return AvaritiaContent.loaded() && CompatToggles.enabled(TOGGLE);
     }
 
     public static void register(IEventBus modBus) {

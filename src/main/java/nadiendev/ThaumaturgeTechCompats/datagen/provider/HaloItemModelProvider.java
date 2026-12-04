@@ -2,6 +2,7 @@ package nadiendev.ThaumaturgeTechCompats.datagen.provider;
 
 import com.google.gson.JsonObject;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import nadiendev.ThaumaturgeTechCompats.config.AvaritiaContent;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -49,7 +50,8 @@ public class HaloItemModelProvider implements DataProvider {
     private CompletableFuture<?> save(CachedOutput cache, String item, String parent, int color, int size, boolean pulse, String haloTexture) {
         JsonObject textures = new JsonObject();
         textures.addProperty("layer0", ThaumaturgeTechCompats.MOD_ID + ":item/" + item);
-        textures.addProperty("halo", haloTexture);
+        boolean variant = AvaritiaContent.isMaterialTier(item);
+        textures.addProperty("halo", variant ? haloTexture : ThaumaturgeTechCompats.MOD_ID + ":item/halo/halo");
 
         JsonObject halo = new JsonObject();
         halo.addProperty("texture", "#halo");
@@ -60,7 +62,7 @@ public class HaloItemModelProvider implements DataProvider {
         JsonObject json = new JsonObject();
         json.addProperty("parent", parent);
         json.add("textures", textures);
-        json.addProperty("loader", "avaritia:halo");
+        json.addProperty("loader", variant ? "avaritia:halo" : ThaumaturgeTechCompats.MOD_ID + ":halo");
         json.add("halo", halo);
 
         Path path = output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/" + item + ".json");

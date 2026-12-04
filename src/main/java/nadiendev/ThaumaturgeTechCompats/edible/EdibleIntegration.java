@@ -1,6 +1,14 @@
 package nadiendev.ThaumaturgeTechCompats.edible;
 
+import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.CreativeModeTab;
@@ -10,6 +18,11 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class EdibleIntegration {
     public static final String TOGGLE = "edible_items";
+
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, ThaumaturgeTechCompats.MOD_ID);
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<EdibleAnyRecipe>> ANY_RECIPE =
+            SERIALIZERS.register("edible_any", () -> new SimpleCraftingRecipeSerializer<>(EdibleAnyRecipe::new));
 
     private static boolean registered;
 
@@ -21,6 +34,8 @@ public final class EdibleIntegration {
             return;
         }
         EdibleItems.register(modBus);
+        SERIALIZERS.register(modBus);
+        modBus.addListener(EventPriority.LOWEST, RegisterEvent.class, EdibleEverything::register);
         registered = true;
     }
 
@@ -28,6 +43,7 @@ public final class EdibleIntegration {
         if (!registered) {
             return;
         }
+        EdibleEverything.copies().values().forEach(output::accept);
         for (Item item : EdibleItems.items()) {
             output.accept(item);
         }

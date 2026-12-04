@@ -2,6 +2,7 @@ package nadiendev.ThaumaturgeTechCompats.planetary.pearl;
 
 import com.google.gson.JsonObject;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import nadiendev.ThaumaturgeTechCompats.config.AvaritiaContent;
 import nadiendev.ThaumaturgeTechCompats.planetary.PlanetaryTier;
 import nadiendev.ThaumaturgeTechCompats.tiercontent.ContentJson;
 import net.minecraft.data.CachedOutput;
@@ -42,7 +43,7 @@ public class PearlAssets implements DataProvider {
     private static JsonObject itemModel(PlanetaryTier tier, String name) {
         JsonObject textures = new JsonObject();
         textures.addProperty("layer0", MOD + ":item/" + name);
-        textures.addProperty("halo", "avaritia:misc/halo");
+        textures.addProperty("halo", AvaritiaContent.isMaterialTier(name) ? "avaritia:misc/halo" : MOD + ":item/halo/halo");
 
         JsonObject halo = new JsonObject();
         halo.addProperty("texture", "#halo");
@@ -53,7 +54,7 @@ public class PearlAssets implements DataProvider {
         JsonObject json = new JsonObject();
         json.addProperty("parent", "minecraft:item/generated");
         json.add("textures", textures);
-        json.addProperty("loader", "avaritia:halo");
+        json.addProperty("loader", AvaritiaContent.isMaterialTier(name) ? "avaritia:halo" : MOD + ":halo");
         json.add("halo", halo);
         return json;
     }

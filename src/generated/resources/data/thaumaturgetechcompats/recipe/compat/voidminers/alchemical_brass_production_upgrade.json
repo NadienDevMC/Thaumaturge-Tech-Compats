@@ -29,7 +29,7 @@
       "feature": "voidminers_magical_miner_upgrades_thaumium"
     },
     {
-      "type": "voidminersremastered:feature_enabled",
+      "type": "thaumaturgetechcompats:voidminers_feature_enabled",
       "feature": "void_miner.alchemical_brass"
     }
   ],

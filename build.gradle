@@ -31,7 +31,7 @@ runs {
         systemProperty 'forge.logging.markers', 'REGISTRIES'
         systemProperty 'forge.logging.console.level', 'debug'
 
-        if (name != 'clientTestFixes') {
+        if (name != 'clientTestFixes' && name != 'clientSolo') {
             modSource sourceSets.main
         }
     }
@@ -52,6 +52,17 @@ runs {
         modSource sourceSets.testfixes
         programArgument '--quickPlaySingleplayer'
         programArgument 'Mundo nuevo'
+        programArgument '--width'
+        programArgument '960'
+        programArgument '--height'
+        programArgument '540'
+    }
+
+    // Cliente minimo: nuestro mod, Thaumaturge y lo que este exige (run-solo/mods)
+    clientSolo {
+        runType 'client'
+        workingDirectory project.file('run-solo')
+        modSource sourceSets.testfixes
         programArgument '--width'
         programArgument '960'
         programArgument '--height'
@@ -468,6 +479,47 @@ mavenPublishing {
             url = 'https://github.com/NadienDevMC/Thaumaturge-Tech-Compats'
             connection = 'scm:git:git://github.com/NadienDevMC/Thaumaturge-Tech-Compats.git'
             developerConnection = 'scm:git:ssh://git@github.com/NadienDevMC/Thaumaturge-Tech-Compats.git'
+        }
+    }
+}
+
+// Jars del run clientSolo. Re:Avaritia se incluye mientras sea obligatorio; -PsinAvaritia lo quita
+configurations {
+    soloMods {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+dependencies {
+    soloMods "curse.maven:thaumaturge-${thaumaturge_project_id}:${thaumaturge_version_id}"
+    soloMods "maven.modrinth:curios:${curios_version_id}"
+    soloMods "maven.modrinth:lithostitched:${lithostitched_version_id}"
+    if (!project.hasProperty('sinAvaritia')) {
+        soloMods "maven.modrinth:re-avaritia:${avaritia_version_id}"
+    }
+}
+
+tasks.register('syncSoloMods', Sync) {
+    from(configurations.soloMods)
+    from(tasks.named('jar'))
+    into 'run-solo/mods'
+}
+
+tasks.matching { it.name == 'runClientSolo' }.configureEach {
+    dependsOn 'syncSoloMods'
+}
+
+apply from: 'gradle/avaritia-gate.gradle'
+
+// runClientSolo: las dependencias de mods solo compilan, no entran en el juego (los carga run-solo/mods)
+if (gradle.startParameter.taskNames.any { it.endsWith('ClientSolo') }) {
+    afterEvaluate {
+        [configurations.implementation, configurations.runtimeOnly].each { configuration ->
+            def mods = configuration.dependencies.findAll { it.group != 'net.neoforged' }
+            configuration.dependencies.removeAll(mods)
+            configurations.compileOnly.dependencies.addAll(mods)
         }
     }
 }

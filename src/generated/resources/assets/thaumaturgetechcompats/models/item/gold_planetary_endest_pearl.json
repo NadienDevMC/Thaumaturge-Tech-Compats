@@ -6,9 +6,9 @@
     "size": 4,
     "texture": "#halo"
   },
-  "loader": "avaritia:halo",
+  "loader": "thaumaturgetechcompats:halo",
   "textures": {
-    "halo": "avaritia:misc/halo",
+    "halo": "thaumaturgetechcompats:item/halo/halo",
     "layer0": "thaumaturgetechcompats:item/gold_planetary_endest_pearl"
   }
 }

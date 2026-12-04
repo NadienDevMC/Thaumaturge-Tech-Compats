@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import de.dafuqs.fractal.api.CreativeSubTab;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import nadiendev.ThaumaturgeTechCompats.config.AvaritiaContent;
 import nadiendev.ThaumaturgeTechCompats.auraconverter.AuraConverterIntegration;
 import nadiendev.ThaumaturgeTechCompats.braincharger.BrainChargerIntegration;
 import nadiendev.ThaumaturgeTechCompats.compats.avaritia.machines.AvaritiaMachinesIntegration;
@@ -69,11 +70,20 @@ public final class ModCreativeSubTabs {
             if (section.parent() == parent && present(section)) {
                 tabs.add(new CreativeSubTab.Builder(parentTab, ThaumaturgeTechCompats.id(section.id()), Component.translatable(section.key()))
                         .hideParentTitle()
-                        .entries((parameters, output) -> fillOrdered(section, output))
+                        .entries((parameters, output) -> fillOrdered(section, new HiddenFilter(output)))
                         .build());
             }
         }
         return List.copyOf(tabs);
+    }
+
+    private record HiddenFilter(CreativeModeTab.Output output) implements CreativeModeTab.Output {
+        @Override
+        public void accept(ItemStack stack, CreativeModeTab.TabVisibility visibility) {
+            if (!AvaritiaContent.isHidden(stack)) {
+                output.accept(stack, visibility);
+            }
+        }
     }
 
     private static boolean loaded(String modId) {
@@ -93,6 +103,7 @@ public final class ModCreativeSubTabs {
             case BOTANIA -> loaded(BotaniaIntegration.MOD_ID);
             case VOID -> loaded(VoidMinersMagicalIntegration.MOD_ID);
             case FOOD_FARMERS -> loaded(FarmersDelightTaintedIntegration.MOD_ID);
+            case CORE, PEARLS -> AvaritiaContent.loaded();
             default -> true;
         };
     }
@@ -146,7 +157,7 @@ public final class ModCreativeSubTabs {
             case SOPHISTICATED -> SophisticatedIntegration.fillCreativeTab(output);
             case BOTANIA -> BotaniaIntegration.fillCreativeTab(output);
             case VOID -> VoidMinersMagicalIntegration.fillCreativeTab(output);
-            case NODES -> NodePowerIntegration.fillCreativeTab(new FilteredOutput(output, path -> !fluxJar(path)));
+            case NODES -> NodePowerIntegration.fillCreativeTab(new FilteredOutput(output, path -> !AvaritiaContent.loaded() || !fluxJar(path)));
             case FLUX_NETWORK -> fluxNetwork(output);
             case FLUX_GEAR -> fluxGear(output);
             case FOOD_TAINTED -> TaintedFoodIntegration.fillCreativeTab(output);
@@ -168,7 +179,9 @@ public final class ModCreativeSubTabs {
         output.accept(ModItems.EXTREMELY_PRIMORDIAL_PEARL.get());
         ItemStack wand = ItemWand.create(TTItems.WAND.get(), ModWandParts.INFINITY_CAP.get(), ModWandParts.INFINITY_ROD.get(), false);
         WandVisHelper.fill(wand);
-        output.accept(wand);
+        if (AvaritiaContent.loaded()) {
+            output.accept(wand);
+        }
         ScribingIntegration.fillCreativeTab(output);
         SingularityIntegration.fillCreativeTab(output);
     }

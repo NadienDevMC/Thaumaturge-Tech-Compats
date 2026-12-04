@@ -96,7 +96,7 @@ public class VoidMinersMagicalContent implements DataProvider {
 
     private static JsonArray withFeature(JsonArray conditions, VoidMinersMagicalTier tier, boolean solar) {
         JsonObject condition = new JsonObject();
-        condition.addProperty("type", VOID_MINERS + ":feature_enabled");
+        condition.addProperty("type", MOD + ":voidminers_feature_enabled");
         condition.addProperty("feature", (solar ? "solar_panel." : "void_miner.") + tier.id());
         conditions.add(condition);
         return conditions;

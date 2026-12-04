@@ -116,100 +116,156 @@
         }
       ]
     },
-    "avaritia:crystal_matrix_ingot": [
-      {
-        "amount": 1,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:potentia"
-      },
-      {
-        "amount": 32,
-        "aspect": "thaumaturge:vitreus"
-      }
-    ],
-    "avaritia:infinity_catalyst": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 12,
-        "aspect": "thaumaturge:permutatio"
-      }
-    ],
-    "avaritia:infinity_ingot": [
-      {
-        "amount": 16,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 64,
-        "aspect": "thaumaturge:alienis"
-      }
-    ],
-    "avaritia:infinity_sword": [
-      {
-        "amount": 60,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 999,
-        "aspect": "thaumaturge:aversio"
-      },
-      {
-        "amount": 999,
-        "aspect": "thaumaturge:mortuus"
-      },
-      {
-        "amount": 100,
-        "aspect": "thaumaturge:alienis"
-      }
-    ],
-    "avaritia:neutron_collector": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 64,
-        "aspect": "thaumaturge:metallum"
-      },
-      {
-        "amount": 64,
-        "aspect": "thaumaturge:potentia"
-      },
-      {
-        "amount": 64,
-        "aspect": "thaumaturge:machina"
-      }
-    ],
-    "avaritia:neutron_ingot": [
-      {
-        "amount": 2,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 12,
-        "aspect": "thaumaturge:metallum"
-      },
-      {
-        "amount": 12,
-        "aspect": "thaumaturge:potentia"
-      }
-    ],
-    "avaritia:singularity": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturgetechcompats:terminus"
-      },
-      {
-        "amount": 100,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
+    "avaritia:crystal_matrix_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 1,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 8,
+          "aspect": "thaumaturge:potentia"
+        },
+        {
+          "amount": 32,
+          "aspect": "thaumaturge:vitreus"
+        }
+      ]
+    },
+    "avaritia:infinity_catalyst": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 5,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 12,
+          "aspect": "thaumaturge:permutatio"
+        }
+      ]
+    },
+    "avaritia:infinity_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 16,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 64,
+          "aspect": "thaumaturge:alienis"
+        }
+      ]
+    },
+    "avaritia:infinity_sword": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 60,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 999,
+          "aspect": "thaumaturge:aversio"
+        },
+        {
+          "amount": 999,
+          "aspect": "thaumaturge:mortuus"
+        },
+        {
+          "amount": 100,
+          "aspect": "thaumaturge:alienis"
+        }
+      ]
+    },
+    "avaritia:neutron_collector": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 5,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 64,
+          "aspect": "thaumaturge:metallum"
+        },
+        {
+          "amount": 64,
+          "aspect": "thaumaturge:potentia"
+        },
+        {
+          "amount": 64,
+          "aspect": "thaumaturge:machina"
+        }
+      ]
+    },
+    "avaritia:neutron_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 2,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 12,
+          "aspect": "thaumaturge:metallum"
+        },
+        {
+          "amount": 12,
+          "aspect": "thaumaturge:potentia"
+        }
+      ]
+    },
+    "avaritia:singularity": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "avaritia"
+        }
+      ],
+      "value": [
+        {
+          "amount": 3,
+          "aspect": "thaumaturgetechcompats:terminus"
+        },
+        {
+          "amount": 100,
+          "aspect": "thaumaturge:metallum"
+        }
+      ]
+    },
     "botania:abstruse_platform": {
       "neoforge:conditions": [
         {

@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgetechcompats:feature_enabled",
+      "feature": "edible_items"
+    }
+  ],
+  "type": "thaumaturgetechcompats:edible_any",
+  "category": "misc"
+}

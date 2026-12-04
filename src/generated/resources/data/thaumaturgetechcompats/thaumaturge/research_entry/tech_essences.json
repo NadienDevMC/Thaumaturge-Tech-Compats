@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    },
+    {
       "type": "thaumaturgetechcompats:feature_enabled",
       "feature": "own_essences"
     }
@@ -60,7 +64,9 @@
       "warp": 0
     },
     {
-      "recipes": [],
+      "recipes": [
+        
+      ],
       "text": "research.thaumaturgetechcompats.tech_essences.stage_1"
     }
   ]

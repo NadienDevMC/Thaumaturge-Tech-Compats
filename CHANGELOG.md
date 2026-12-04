@@ -1,5 +1,21 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.9-1.21.1] 04/12/2026 18:18
+
+### Additions
+- Edible Items now covers every item and block of Minecraft and of the compatible mods: craft the item with sugar.
+- Own halo effect for the Akashic Record, the Extremely Primordial Pearl and the non-Re:Avaritia planetary pearls.
+
+### Fixes
+- Fixed worlds failing to load when Void Miners Remastered is not installed.
+
+### Changes
+- Re:Avaritia is now optional: only Thaumaturge is required. Without it, its tiers and content are hidden and cannot be crafted or researched.
+- The creative tab icon is now the Rifting Ingot.
+
+### Lineas de codigo cambiadas
++1715 −182
+
 ## 🚀 [1.0.8-1.21.1] 02/12/2026 16:13
 
 ### Additions

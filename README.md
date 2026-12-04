@@ -41,8 +41,9 @@ A power network of its own, fed by flux rifts and moved by linked beams.
 ### Requirements
 * NeoForge for Minecraft 1.21.1
 * Thaumaturge
-* Re:Avaritia
-* Fractal
+
+Re:Avaritia is optional: without it, its tiers and content are hidden.
+
 
 ### For developers
 Other mods can depend on this one through [JitPack](https://jitpack.io/#NadienDevMC/Thaumaturge-Tech-Compats). In your `build.gradle`:

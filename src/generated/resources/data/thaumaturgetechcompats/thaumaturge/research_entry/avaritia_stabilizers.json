@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia"
+    }
+  ],
   "category": "thaumaturgetechcompats:avaritia",
   "column": 2,
   "complexity": 3,
