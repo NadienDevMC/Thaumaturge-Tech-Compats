@@ -1,9 +1,11 @@
+import org.slf4j.event.Level
+
 plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
     id 'com.vanniktech.maven.publish' version '0.33.0'
-    id 'net.neoforged.gradle.userdev' version '7.0.171'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 version = minecraft_version + "-" + mod_version + "-" + tag_lanzador
@@ -24,63 +26,69 @@ sourceSets {
     testfixes
 }
 
-runs {
-    configureEach {
-        workingDirectory project.file('run')
+neoForge {
+    version = neo_version
 
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
-        systemProperty 'forge.logging.console.level', 'debug'
+    parchment {
+        minecraftVersion = parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+    }
 
-        if (name != 'clientTestFixes' && name != 'clientSolo') {
-            modSource sourceSets.main
+    // Los runs sobre el SourceSet testfixes tambien necesitan NeoForge
+    addModdingDependenciesTo sourceSets.testfixes
+
+    mods {
+        thaumaturgetechcompats {
+            sourceSet sourceSets.main
         }
     }
 
-    client {
-        programArgument '--quickPlaySingleplayer'
-        programArgument 'Mundo nuevo'
-        programArgument '--width'
-        programArgument '960'
-        programArgument '--height'
-        programArgument '540'
-    }
+    runs {
+        configureEach {
+            gameDirectory = project.file('run')
 
-    // Cliente con solo los jars de run-testfixes/mods, sobre el NeoForge del proyecto
-    clientTestFixes {
-        runType 'client'
-        workingDirectory project.file('run-testfixes')
-        modSource sourceSets.testfixes
-        programArgument '--quickPlaySingleplayer'
-        programArgument 'Mundo nuevo'
-        programArgument '--width'
-        programArgument '960'
-        programArgument '--height'
-        programArgument '540'
-    }
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = Level.DEBUG
+        }
 
-    // Cliente minimo: nuestro mod, Thaumaturge y lo que este exige (run-solo/mods)
-    clientSolo {
-        runType 'client'
-        workingDirectory project.file('run-solo')
-        modSource sourceSets.testfixes
-        programArgument '--width'
-        programArgument '960'
-        programArgument '--height'
-        programArgument '540'
-    }
+        client {
+            client()
+            programArguments.addAll '--quickPlaySingleplayer', 'Mundo nuevo', '--width', '960', '--height', '540'
+        }
 
-    server {
-        programArgument '--nogui'
-    }
+        // Cliente con solo los jars de run-testfixes/mods, sobre el NeoForge del proyecto
+        clientTestFixes {
+            client()
+            gameDirectory = project.file('run-testfixes')
+            sourceSet = sourceSets.testfixes
+            loadedMods = []
+            programArguments.addAll '--quickPlaySingleplayer', 'Mundo nuevo', '--width', '960', '--height', '540'
+        }
 
-    data {
-        workingDirectory project.file('run-data')
+        // Cliente minimo: nuestro mod, Thaumaturge y lo que este exige (run-solo/mods)
+        clientSolo {
+            client()
+            gameDirectory = project.file('run-solo')
+            sourceSet = sourceSets.testfixes
+            loadedMods = []
+            programArguments.addAll '--width', '960', '--height', '540'
+        }
 
-        programArguments.addAll '--mod', mod_id,
-                                '--all',
-                                '--existing-mod', 'create',
-                                '--output', file('src/generated/resources/').getAbsolutePath(),
-                                '--existing', file('src/main/resources/').getAbsolutePath()
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        data {
+            data()
+            gameDirectory = project.file('run-data')
+
+            programArguments.addAll '--mod', mod_id,
+                    '--all',
+                    '--existing-mod', 'create',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
     }
 }
 
@@ -222,9 +230,6 @@ configurations {
 }
 
 dependencies {
-    // NeoForge
-    implementation "net.neoforged:neoforge:${neo_version}"
-
     // Create
     compileOnly("com.simibubi.create:create-1.21.1:${create_version}:slim") { transitive = false }
     if (!project.hasProperty('noCreate')) { // -PnoCreate: ejecutar sin Create, Registrate, Flywheel ni Ponder
@@ -522,13 +527,3 @@ tasks.matching { it.name == 'runClientSolo' }.configureEach {
 
 apply from: 'gradle/avaritia-gate.gradle'
 
-// runClientSolo: las dependencias de mods solo compilan, no entran en el juego (los carga run-solo/mods)
-if (gradle.startParameter.taskNames.any { it.endsWith('ClientSolo') }) {
-    afterEvaluate {
-        [configurations.implementation, configurations.runtimeOnly].each { configuration ->
-            def mods = configuration.dependencies.findAll { it.group != 'net.neoforged' }
-            configuration.dependencies.removeAll(mods)
-            configurations.compileOnly.dependencies.addAll(mods)
-        }
-    }
-}
