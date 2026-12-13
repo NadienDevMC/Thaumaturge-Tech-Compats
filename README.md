@@ -37,6 +37,7 @@ A power network of its own, fed by flux rifts and moved by linked beams.
 * **Sophisticated Backpacks and Storage:** stack upgrades, an Arcane Workbench upgrade, new backpack and storage tiers and a wide inventory screen.
 * **ProjectE:** EMC for Thaumaturge recipes.
 * **JEI and Jade:** catalysts, information pages and block information.
+* **AppleSkin (optional):** edible items show their drumsticks and saturation as icons; without it, as text.
 
 ### Requirements
 * NeoForge for Minecraft 1.21.1

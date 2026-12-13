@@ -46,7 +46,7 @@ public final class EdibleEverything {
                 continue;
             }
             EdibleEntry entry = new EdibleEntry(id, EdibleKind.OTHER, 0);
-            Item copy = new EdibleItem(entry, new Item.Properties().food(EdibleKind.OTHER.food(0)));
+                        Item copy = new EdibleItem(entry, new Item.Properties().food(EdibleItems.food(EdibleMeal.of(id.toString()))));
             event.register(Registries.ITEM, ThaumaturgeTechCompats.id("edible_" + id.getNamespace() + "_" + id.getPath().replace('/', '_')), () -> copy);
             COPIES.put(original, copy);
         }

@@ -57,8 +57,8 @@ public final class ResearchCategories {
 
     private static Map<CreativeSection, Category> build() {
         Map<CreativeSection, Category> map = new EnumMap<>(CreativeSection.class);
-        put(map, CreativeSection.CORE, "research/cat_avaritia.png", Style.AVARITIA, null, null);
-        put(map, CreativeSection.PEARLS, "item/netherite_star_crucifix.png", Style.AVARITIA, null, null);
+        put(map, CreativeSection.CORE, "research/cat_avaritia.png", Style.AVARITIA, "avaritia", null);
+        put(map, CreativeSection.PEARLS, "item/netherite_star_crucifix.png", Style.AVARITIA, "avaritia", null);
         put(map, CreativeSection.CREATE, "item/seal_create.png", Style.TECH, "create", null);
         put(map, CreativeSection.ORITECH, "block/oritech_thaumium_speed_addon_on.png", Style.TECH, "oritech", null);
         put(map, CreativeSection.MEKANISM, "item/energized_thaumium_pickaxe.png", Style.TECH, "mekanism", null);

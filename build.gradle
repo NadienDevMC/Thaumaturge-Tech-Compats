@@ -87,6 +87,11 @@ runs {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    maven {
+        name = 'AppleSkin'
+        url = 'https://maven.ryanliptak.com/'
+        content { includeGroup 'squeek.appleskin' }
+    }
     mavenCentral()
 
     maven {
@@ -247,6 +252,9 @@ dependencies {
     // Oracle Index (in-game guidebook, the format Oritech uses for its manual)
     runtimeOnly "curse.maven:oracle-index-${oracleindex_project_id}:${oracleindex_version_id}"
 
+    // AppleSkin (food values in the tooltip; no code against it)
+    runtimeOnly("squeek.appleskin:appleskin-neoforge:mc1.21-${appleskin_version}") { transitive = false }
+
     // Jade
     compileOnly("maven.modrinth:jade:${jade_version_id}") { transitive = false }
     runtimeOnly("maven.modrinth:jade:${jade_version_id}") { transitive = false }
@@ -369,6 +377,7 @@ tasks.withType(ProcessResources).configureEach {
         fractal_mod_version      : fractal_mod_version,
         projecte_version         : projecte_version,
         avaritia_version        : avaritia_version,
+        appleskin_version        : appleskin_version,
         jade_version           : jade_version,
         ponder_version           : ponder_version,
         jei_version              : jei_version,

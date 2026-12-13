@@ -1,6 +1,8 @@
 package nadiendev.ThaumaturgeTechCompats.edible;
 
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -24,7 +26,7 @@ public final class EdibleItems {
             }
             REGISTERED.add(ITEMS.register(entry.id(), () -> new EdibleItem(entry, new Item.Properties()
                     .stacksTo(entry.kind().stackSize())
-                    .food(entry.kind().food(entry.tier())))));
+                    .food(food(EdibleMeal.of(entry.original().toString()).with(entry.kind().effects(entry.tier())))))));
         }
         ITEMS.register(modBus);
     }
@@ -35,5 +37,17 @@ public final class EdibleItems {
             items.add(holder.get());
         }
         return items;
+    }
+
+    static FoodProperties food(EdibleMeal meal) {
+        FoodProperties.Builder builder = new FoodProperties.Builder()
+                .nutrition(meal.nutrition())
+                // the builder takes a modifier: saturation = nutrition * modifier * 2
+                .saturationModifier(meal.saturation() / (meal.nutrition() * 2))
+                .alwaysEdible();
+        for (MobEffectInstance effect : meal.effects()) {
+            builder.effect(() -> new MobEffectInstance(effect), 1.0F);
+        }
+        return builder.build();
     }
 }
