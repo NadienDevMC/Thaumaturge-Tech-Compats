@@ -1,9 +1,11 @@
+import org.slf4j.event.Level
+
 plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
     id 'com.vanniktech.maven.publish' version '0.37.0'
-    id 'net.neoforged.gradle.userdev' version '7.1.20'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 version = minecraft_version + "-" + mod_version + "-" + tag_lanzador
@@ -19,45 +21,52 @@ java {
     }
 }
 
-runs {
-    configureEach {
-        workingDirectory project.file('run')
+neoForge {
+    version = neo_version
 
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
-        systemProperty 'forge.logging.console.level', 'debug'
-
-        modSource sourceSets.main
+    mods {
+        thaumaturgetechcompats {
+            sourceSet sourceSets.main
+        }
     }
 
-    client {
-        arguments.add '--width'
-        arguments.add '960'
-        arguments.add '--height'
-        arguments.add '540'
-        arguments.add '--quickPlaySingleplayer'
-        arguments.add 'Mundo nuevo'
-    }
+    runs {
+        configureEach {
+            gameDirectory = project.file('run')
 
-    server {
-        arguments.add '--nogui'
-    }
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = Level.DEBUG
+        }
 
-    clientData {
-        workingDirectory project.file('run-data')
+        client {
+            client()
+            programArguments.addAll '--width', '960', '--height', '540', '--quickPlaySingleplayer', 'Mundo nuevo'
+        }
 
-        arguments.addAll '--mod', mod_id,
-                         '--client',
-                         '--output', file('src/generated/resources/').getAbsolutePath(),
-                         '--existing', file('src/main/resources/').getAbsolutePath()
-    }
+        server {
+            server()
+            programArgument '--nogui'
+        }
 
-    serverData {
-        workingDirectory project.file('run-data')
+        clientData {
+            clientData()
+            gameDirectory = project.file('run-data')
 
-        arguments.addAll '--mod', mod_id,
-                         '--server',
-                         '--output', file('src/generated/resources/').getAbsolutePath(),
-                         '--existing', file('src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', mod_id,
+                    '--client',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        serverData {
+            serverData()
+            gameDirectory = project.file('run-data')
+
+            programArguments.addAll '--mod', mod_id,
+                    '--server',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
     }
 }
 
@@ -161,8 +170,6 @@ configurations {
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
-
     implementation "maven.modrinth:fractal-lib:${fractal_version_id}"
     fractalJarJar("maven.modrinth:fractal-lib:${fractal_version_id}") { transitive = false }
 
