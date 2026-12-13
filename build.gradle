@@ -78,6 +78,11 @@ sourceSets.main.java {
 }
 
 repositories {
+    maven {
+        name = 'AppleSkin'
+        url = 'https://maven.ryanliptak.com/'
+        content { includeGroup 'squeek.appleskin' }
+    }
     mavenCentral()
 
     maven {
@@ -172,6 +177,9 @@ dependencies {
 
     compileOnly "maven.modrinth:lithostitched:${lithostitched_version_id}"
     runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version_id}"
+
+    // AppleSkin (food values in the tooltip; no code against it)
+    runtimeOnly("squeek.appleskin:appleskin-neoforge:mc26.1-${appleskin_version}") { transitive = false }
 
     compileOnly("maven.modrinth:jade:${jade_version_id}") { transitive = false }
     runtimeOnly "curse.maven:jade-${jade_project_id}:${jade_curse_file_id}"
@@ -270,6 +278,7 @@ tasks.withType(ProcessResources).configureEach {
         thaumaturge_version      : thaumaturge_version,
         avaritia_version         : avaritia_version,
         fractal_mod_version      : fractal_mod_version,
+        appleskin_version        : appleskin_version,
         jade_version             : jade_version,
         curios_version           : curios_version,
         lithostitched_version    : lithostitched_version,

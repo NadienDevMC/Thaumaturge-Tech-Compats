@@ -34,8 +34,10 @@ public class ResearchTabs implements DataProvider {
     private static final String MOD_TEXTURES = MOD + ":textures/";
 
     public enum Tab {
-        AVARITIA(CreativeSection.CORE, Style.AVARITIA, MOD_TEXTURES + "research/cat_avaritia.png"),
+        AVARITIA(CreativeSection.CORE, Style.AVARITIA, MOD_TEXTURES + "research/cat_avaritia.png",
+                CompatJson.modLoaded("avaritia")),
         PEARLS(CreativeSection.PEARLS, Style.AVARITIA, MOD_TEXTURES + "item/copper_star_crucifix.png",
+                CompatJson.modLoaded("avaritia"),
                 anyFeature("planetary_pearl_copper", "planetary_pearl_thaumium", "star_crucifix_copper")),
         SOLAR(CreativeSection.SOLAR, Style.TECH, MOD_TEXTURES + "research/cat_solarflux.png",
                 CompatJson.modLoaded("solargeneration"), CompatJson.feature("solargeneration"), CompatJson.feature("solar_alchemical")),

@@ -1,6 +1,8 @@
 package nadiendev.ThaumaturgeTechCompats.edible;
 
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -25,9 +27,10 @@ public final class EdibleItems {
             if (!entry.alwaysLoaded() && !ModList.get().isLoaded(entry.original().getNamespace())) {
                 continue;
             }
+            EdibleMeal meal = EdibleMeal.of(entry.original().toString()).with(entry.kind().effects(entry.tier()));
             REGISTERED.add(ITEMS.registerItem(entry.id(), properties -> new EdibleItem(entry, properties
                     .stacksTo(entry.kind().stackSize())
-                    .food(EdibleKind.food(entry.tier()), consumable(entry)))));
+                    .food(food(meal), consumable(meal.effects())))));
         }
         ITEMS.register(modBus);
     }
@@ -40,9 +43,14 @@ public final class EdibleItems {
         return items;
     }
 
-    private static Consumable consumable(EdibleEntry entry) {
+    /** FoodProperties takes saturation points, not the modifier of the old builder. */
+    static FoodProperties food(EdibleMeal meal) {
+        return new FoodProperties(meal.nutrition(), meal.saturation(), true);
+    }
+
+    static Consumable consumable(List<MobEffectInstance> effects) {
         Consumable base = Consumables.DEFAULT_FOOD;
         return new Consumable(base.consumeSeconds(), base.animation(), base.sound(), base.hasConsumeParticles(),
-                List.of(new ApplyStatusEffectsConsumeEffect(entry.kind().effects(entry.tier()), 1.0F)));
+                List.of(new ApplyStatusEffectsConsumeEffect(effects, 1.0F)));
     }
 }

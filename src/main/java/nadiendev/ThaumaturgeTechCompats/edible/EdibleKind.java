@@ -4,7 +4,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.food.FoodProperties;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +22,7 @@ public enum EdibleKind {
     INGOT(64, MobEffects.ABSORPTION),
     GEM(64, MobEffects.NIGHT_VISION),
     DOOR(64, MobEffects.RESISTANCE),
-    /** Everything else: food value only. */
+    /** Everything else: only what its material gives. */
     OTHER(64);
 
     /** Base duration in ticks (30 s) and extra ticks per tier (15 s). */
@@ -53,10 +52,5 @@ public enum EdibleKind {
             instances.add(new MobEffectInstance(effect, duration(tier), tier));
         }
         return instances;
-    }
-
-    /** Small food value that grows with the tier; always edible. */
-    public static FoodProperties food(int tier) {
-        return new FoodProperties(1 + tier, 0.3F + 0.2F * tier, true);
     }
 }

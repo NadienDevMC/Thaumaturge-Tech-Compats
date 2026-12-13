@@ -48,9 +48,10 @@ public final class EdibleEverything {
                 continue;
             }
             Identifier copyId = ThaumaturgeTechCompats.id("edible_" + id.getNamespace() + "_" + id.getPath().replace('/', '_'));
+            EdibleMeal meal = EdibleMeal.of(id.toString());
             Item copy = new EdibleItem(new EdibleEntry(id, EdibleKind.OTHER, 0), new Item.Properties()
                     .setId(ResourceKey.create(Registries.ITEM, copyId))
-                    .food(EdibleKind.food(0)));
+                    .food(EdibleItems.food(meal), EdibleItems.consumable(meal.effects())));
             event.register(Registries.ITEM, copyId, () -> copy);
             COPIES.put(original, copy);
         }

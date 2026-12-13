@@ -1,5 +1,20 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.10-26.1.2] 13/12/2026 19:18
+
+### Additions
+- Edible copies now give drumsticks, saturation and effects according to their material. The tooltip shows each effect and its seconds.
+- Optional AppleSkin support: drumsticks and saturation are shown as icons. Without it, they are shown as text.
+
+### Fixes
+- The Avaritia and Pearls & Crucifix tabs no longer appear in the Thaumonomicon when Re:Avaritia is not installed.
+
+### Changes
+- Edible tools, weapons, ingots, gems, doors and goggles also get the food values and effects of their material, on top of the effect of their class.
+
+### Lineas de codigo cambiadas
++274 −14
+
 ## 🚀 [1.0.9-26.1.2] 04/12/2026 18:18
 
 ### Additions

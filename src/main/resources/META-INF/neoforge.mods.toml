@@ -84,6 +84,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "appleskin"
+type = "optional"
+versionRange = "[${appleskin_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
 modId = "jade"
 type = "optional"
 versionRange = "[${jade_version},)"

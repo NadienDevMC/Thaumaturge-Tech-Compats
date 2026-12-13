@@ -18,6 +18,8 @@ Avaritia content for **Thaumaturge**, ported from the Thaumcraft compat of the o
 
 Re:Avaritia is optional: without it, its tiers and content are hidden.
 
+AppleSkin is optional: edible items show their drumsticks and saturation as icons; without it, as text.
+
 ## Branches
 
 * `Neo/1.21.1` — Minecraft 1.21.1
