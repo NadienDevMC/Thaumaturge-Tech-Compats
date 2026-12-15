@@ -34,7 +34,7 @@ public final class ThaummotorIntegration {
                 registerClient(modBus);
             }
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ThaummotorConfig.SPEC, ThaummotorConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ThaummotorConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(ThaummotorConfig.FILE_NAME));
     }
 
     private static void registerClient(IEventBus modBus) {

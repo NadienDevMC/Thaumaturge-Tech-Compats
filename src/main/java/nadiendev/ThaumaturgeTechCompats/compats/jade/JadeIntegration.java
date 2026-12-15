@@ -8,6 +8,6 @@ public final class JadeIntegration {
     }
 
     public static void register() {
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JadeConfig.SPEC, "thaumaturgetechcompats-jade.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JadeConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path("thaumaturgetechcompats-jade.toml"));
     }
 }

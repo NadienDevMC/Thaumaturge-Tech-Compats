@@ -24,7 +24,7 @@ public final class AuraConverterIntegration {
         AuraConverterRegistry.BLOCK_ENTITIES.register(modBus);
         AuraConverterRegistry.MENUS.register(modBus);
         modBus.addListener(AuraConverterIntegration::registerCapabilities);
-        container.registerConfig(ModConfig.Type.COMMON, AuraConverterConfig.SPEC, AuraConverterConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, AuraConverterConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(AuraConverterConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

@@ -16,7 +16,7 @@ public final class PearlIntegration {
     public static void register(IEventBus modBus) {
         PearlRegistry.ITEMS.register(modBus);
         PearlRegistry.ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, PearlConfig.SPEC, PearlConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, PearlConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(PearlConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

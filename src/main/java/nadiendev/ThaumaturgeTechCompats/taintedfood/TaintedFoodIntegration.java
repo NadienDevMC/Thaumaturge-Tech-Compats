@@ -26,7 +26,7 @@ public final class TaintedFoodIntegration {
         if (!CompatToggles.enabled(TOGGLE)) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, TaintedFoodConfig.SPEC, TaintedFoodConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, TaintedFoodConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(TaintedFoodConfig.FILE_NAME));
         if (!TaintedFoodConfig.enabled()) {
             return;
         }

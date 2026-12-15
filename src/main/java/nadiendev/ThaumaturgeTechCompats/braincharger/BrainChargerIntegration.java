@@ -15,7 +15,7 @@ public final class BrainChargerIntegration {
     public static void register(IEventBus modBus) {
         BrainChargerRegistry.BLOCKS.register(modBus);
         BrainChargerRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BrainChargerConfig.SPEC, "thaumaturgetechcompats-brain-charger.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BrainChargerConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path("thaumaturgetechcompats-brain-charger.toml"));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

@@ -58,7 +58,7 @@ public final class MagicalUneartherIntegration {
         if (!active()) {
             return;
         }
-        container.registerConfig(ModConfig.Type.COMMON, MagicalUneartherConfig.SPEC, MagicalUneartherConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, MagicalUneartherConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(MagicalUneartherConfig.FILE_NAME));
         MagicalUneartherRegistry.register(modBus);
         modBus.addListener(MagicalUneartherIntegration::addValidBlocks);
     }

@@ -34,7 +34,7 @@ public final class FtbUnearthedIntegration {
         if (!isLoaded() || !CompatToggles.enabled(CompatToggles.FTB_UNEARTHED)) {
             return;
         }
-        container.registerConfig(ModConfig.Type.STARTUP, FtbUnearthedConfig.SPEC, FtbUnearthedConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, FtbUnearthedConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(FtbUnearthedConfig.FILE_NAME));
         FtbUnearthedItems.register(modBus);
     }
 

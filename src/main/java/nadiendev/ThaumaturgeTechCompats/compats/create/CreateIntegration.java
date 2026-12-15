@@ -41,7 +41,7 @@ public final class CreateIntegration {
         if (isLoaded()) {
             VariantBootstrap.register(modBus);
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CreateConfig.SPEC, CreateConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CreateConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(CreateConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

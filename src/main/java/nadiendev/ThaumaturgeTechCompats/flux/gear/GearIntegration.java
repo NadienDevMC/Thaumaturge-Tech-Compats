@@ -23,7 +23,7 @@ public final class GearIntegration {
 
     public static void register(IEventBus modBus) {
         GearRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, GearConfig.SPEC, GearConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, GearConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(GearConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

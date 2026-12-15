@@ -26,7 +26,12 @@ public class EdibleItem extends Item {
 
     private static final String APPLESKIN = "appleskin";
 
+    /** One format per thread: DecimalFormat is not thread safe and the tooltip can be built off the render thread (JEI, EMI). */
+    private static final ThreadLocal<DecimalFormat> SATURATION_FORMAT = ThreadLocal.withInitial(() -> new DecimalFormat("0.#"));
+
     private final EdibleEntry entry;
+    /** The name of the item this one copies. It is a translatable component, so it follows the language; it is only built once. */
+    private volatile Component name;
 
     public EdibleItem(EdibleEntry entry, Properties properties) {
         super(properties);
@@ -35,10 +40,15 @@ public class EdibleItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        Component original = BuiltInRegistries.ITEM.getOptional(entry.original())
-                .map(item -> new ItemStack(item).getHoverName())
-                .orElseGet(() -> Component.translatable(entry.original().toLanguageKey("item")));
-        return Component.translatable(NAME_KEY, original);
+        Component cached = name;
+        if (cached == null) {
+            Component original = BuiltInRegistries.ITEM.getOptional(entry.original())
+                    .map(item -> new ItemStack(item).getHoverName())
+                    .orElseGet(() -> Component.translatable(entry.original().toLanguageKey("item")));
+            cached = Component.translatable(NAME_KEY, original);
+            name = cached;
+        }
+        return cached;
     }
 
     /** Food value and effects with their seconds, since vanilla food tooltips show neither. */
@@ -53,7 +63,7 @@ public class EdibleItem extends Item {
             int drumsticks = food.nutrition() / 2;
             tooltip.add((drumsticks == 1 ? Component.translatable(FOOD_ONE_KEY) : Component.translatable(FOOD_KEY, drumsticks))
                     .withStyle(ChatFormatting.GOLD));
-            tooltip.add(Component.translatable(SATURATION_KEY, new DecimalFormat("0.#").format(food.saturation()))
+            tooltip.add(Component.translatable(SATURATION_KEY, SATURATION_FORMAT.get().format(food.saturation()))
                     .withStyle(ChatFormatting.GOLD));
         }
         if (food.effects().isEmpty()) {

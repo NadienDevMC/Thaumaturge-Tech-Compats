@@ -33,7 +33,7 @@ public final class OritechIntegration {
         if (!OritechFeatures.loaded() || !OritechFeatures.master()) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, OritechConfig.SPEC, OritechConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, OritechConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(OritechConfig.FILE_NAME));
         OritechRegistry.registerAll();
         OritechRegistry.BLOCKS.register(modBus);
         OritechRegistry.ITEMS.register(modBus);

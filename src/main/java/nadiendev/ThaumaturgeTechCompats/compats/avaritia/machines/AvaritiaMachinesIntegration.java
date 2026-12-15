@@ -32,7 +32,7 @@ public final class AvaritiaMachinesIntegration {
         }
         AvaritiaMachinesRegistry.register(modBus);
         modBus.addListener(AvaritiaMachinesIntegration::addValidBlocks);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, AvaritiaMachinesConfig.SPEC, AvaritiaMachinesConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, AvaritiaMachinesConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(AvaritiaMachinesConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

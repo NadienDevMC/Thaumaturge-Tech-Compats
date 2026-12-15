@@ -22,9 +22,9 @@ public final class PurityIntegration {
         PurityRegistry.ITEMS.register(modBus);
         PurityRegistry.ENTITIES.register(modBus);
         ModContainer container = ModLoadingContext.get().getActiveContainer();
-        container.registerConfig(ModConfig.Type.COMMON, PurityConfig.SPEC, PurityConfig.FILE_NAME);
-        container.registerConfig(ModConfig.Type.COMMON, BiomePurificationConfig.SPEC, BiomePurificationConfig.FILE_NAME);
-        container.registerConfig(ModConfig.Type.COMMON, WarpPotionConfig.SPEC, WarpPotionConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, PurityConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(PurityConfig.FILE_NAME));
+        container.registerConfig(ModConfig.Type.COMMON, BiomePurificationConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(BiomePurificationConfig.FILE_NAME));
+        container.registerConfig(ModConfig.Type.COMMON, WarpPotionConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(WarpPotionConfig.FILE_NAME));
         modBus.addListener(PurityIntegration::onCommonSetup);
     }
 

@@ -22,7 +22,7 @@ public final class LinkIntegration {
         LinkRegistry.BLOCKS.register(modBus);
         LinkRegistry.ITEMS.register(modBus);
         LinkRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, LinkConfig.SPEC, LinkConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, LinkConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(LinkConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

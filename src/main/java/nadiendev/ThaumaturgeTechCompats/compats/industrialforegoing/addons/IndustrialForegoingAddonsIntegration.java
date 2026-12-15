@@ -49,7 +49,7 @@ public final class IndustrialForegoingAddonsIntegration {
         if (!isLoaded() || !CompatToggles.enabled(TOGGLE)) {
             return;
         }
-        container.registerConfig(ModConfig.Type.STARTUP, IndustrialForegoingAddonsConfig.SPEC, IndustrialForegoingAddonsConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, IndustrialForegoingAddonsConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(IndustrialForegoingAddonsConfig.FILE_NAME));
         IndustrialForegoingAddonItems.register(modBus);
     }
 

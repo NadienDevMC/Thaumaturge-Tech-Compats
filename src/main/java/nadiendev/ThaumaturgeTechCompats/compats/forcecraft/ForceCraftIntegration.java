@@ -28,7 +28,7 @@ public final class ForceCraftIntegration {
         if (!active()) {
             return;
         }
-        container.registerConfig(ModConfig.Type.COMMON, ForceCraftConfig.SPEC, ForceCraftConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, ForceCraftConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(ForceCraftConfig.FILE_NAME));
         if (CompatToggles.enabled(CompatToggles.FORCECRAFT_REPAIR)) {
             ForceCraftRegistry.SERIALIZERS.register(modBus);
             NeoForge.EVENT_BUS.addListener(ForceCraftRepair::onPlayerTick);

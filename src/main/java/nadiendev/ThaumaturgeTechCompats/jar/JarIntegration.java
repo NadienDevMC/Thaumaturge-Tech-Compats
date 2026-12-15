@@ -16,7 +16,7 @@ public final class JarIntegration {
     public static void register(IEventBus modBus) {
         JarRegistry.BLOCKS.register(modBus);
         JarRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JarConfig.SPEC, "thaumaturgetechcompats-jars.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JarConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path("thaumaturgetechcompats-jars.toml"));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

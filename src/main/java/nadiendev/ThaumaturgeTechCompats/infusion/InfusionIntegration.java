@@ -61,7 +61,7 @@ public final class InfusionIntegration {
         if (matrices || altar) {
             modBus.addListener(InfusionIntegration::addValidBlocks);
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, InfusionConfig.SPEC, InfusionConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, InfusionConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(InfusionConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

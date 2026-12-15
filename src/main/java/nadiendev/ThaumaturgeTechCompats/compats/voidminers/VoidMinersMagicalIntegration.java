@@ -116,7 +116,7 @@ public final class VoidMinersMagicalIntegration {
         if (!anyEnabled()) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, VoidMinersMagicalConfig.SPEC, VoidMinersMagicalConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, VoidMinersMagicalConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(VoidMinersMagicalConfig.FILE_NAME));
         VoidMinersMagicalRegistry.register(modBus);
         FeatureConfig.load();
         modBus.addListener(VoidMinersMagicalIntegration::addValidBlocks);

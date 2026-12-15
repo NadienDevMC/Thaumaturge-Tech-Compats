@@ -56,15 +56,15 @@ public final class EnderIOIntegration {
             EnderIORegistry.registerBalls();
         }
         if (CompatToggles.enabled(CONDUITS)) {
-            container.registerConfig(ModConfig.Type.COMMON, ConduitConfig.SPEC, ConduitConfig.FILE_NAME);
+            container.registerConfig(ModConfig.Type.COMMON, ConduitConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(ConduitConfig.FILE_NAME));
             modBus.addListener(ConduitPack::register);
         }
         if (CompatToggles.enabled(CAPACITORS)) {
-            container.registerConfig(ModConfig.Type.STARTUP, CapacitorConfig.SPEC, CapacitorConfig.FILE_NAME);
+            container.registerConfig(ModConfig.Type.STARTUP, CapacitorConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(CapacitorConfig.FILE_NAME));
             CapacitorRegistry.register(modBus);
         }
         if (CompatToggles.enabled(WAND_PARTS)) {
-            container.registerConfig(ModConfig.Type.STARTUP, EnderIOWandConfig.SPEC, EnderIOWandConfig.FILE_NAME);
+            container.registerConfig(ModConfig.Type.STARTUP, EnderIOWandConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(EnderIOWandConfig.FILE_NAME));
             EnderIOWandRegistry.register(modBus);
         }
         EnderIORegistry.ITEMS.register(modBus);

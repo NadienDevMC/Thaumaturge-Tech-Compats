@@ -72,7 +72,7 @@ public final class SophisticatedIntegration {
             return;
         }
         ModContainer container = ModLoadingContext.get().getActiveContainer();
-        container.registerConfig(ModConfig.Type.STARTUP, SophisticatedConfig.SPEC, SophisticatedConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, SophisticatedConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(SophisticatedConfig.FILE_NAME));
         if (stack) {
             StackUpgradeRegistry.register(modBus);
         }

@@ -27,7 +27,7 @@ public final class IndustrialForegoingIntegration {
     }
 
     public static void register(IEventBus modBus) {
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, IndustrialForegoingConfig.SPEC, IndustrialForegoingConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, IndustrialForegoingConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(IndustrialForegoingConfig.FILE_NAME));
         if (loaded()) {
             MagicalLaserRegistry.register(modBus);
         }

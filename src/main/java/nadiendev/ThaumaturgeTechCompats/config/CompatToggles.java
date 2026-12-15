@@ -45,6 +45,7 @@ public final class CompatToggles {
     public static final String JEI_INFO = "jei_info";
     public static final String TAINTED_FOOD = "tainted_food";
     public static final String EDIBLE_ITEMS = EdibleIntegration.TOGGLE;
+    public static final String EDIBLE_EVERYTHING = "edible_everything";
     public static final String MEKANISM = "mekanism";
     public static final String INDUSTRIAL_FOREGOING = "industrialforegoing";
     public static final String SOLAR_FLUX = "solarflux";
@@ -153,6 +154,7 @@ public final class CompatToggles {
         define(builder, AvaritiaMachinesIntegration.TOGGLE, "Higher tiers of the Avaritia Neutron Collector and Neutronium Compressor, with their infusion recipes and research. Needs a game restart.");
         define(builder, TAINTED_FOOD, "Tainted versions of vanilla and Avaritia foods, brewed in the crucible, with their research. The Farmer's Delight foods and knives have their own options. Needs a game restart.");
         define(builder, EDIBLE_ITEMS, "Edible copies of tools, weapons, ingots, gems, doors and the Goggles of Revealing, crafted with sugar; eating them gives status effects by item class and tier. Needs a game restart.");
+        defineOff(builder, EDIBLE_EVERYTHING, "Edible copies of every item of Minecraft and of the compatible mods, crafted with sugar. It adds thousands of items and slows down the loading and the recipe viewers: with it off, only the items of the extra_items list of ThaumaturgeTechCompats/thaumaturgetechcompats-edible.toml get a copy. Needs the Edible Items option. Needs a game restart.");
         define(builder, FarmersDelightTaintedIntegration.TOGGLE_FOOD, "Farmer's Delight: tainted versions of its foods, with their crucible recipes and research. Does not touch the knives. Needs a game restart.");
         define(builder, FarmersDelightTaintedIntegration.TOGGLE_KNIVES, "Farmer's Delight: the Thaumium, Alchemical Brass and Void Metal knives, with their recipes and research. Set to false to remove them completely. Needs a game restart.");
         define(builder, FarmersDelightTaintedIntegration.TOGGLE_FLUX_KNIFE, "Farmer's Delight: the Flux Knife, with its infusion recipe and research. Set to false to remove it completely. Needs a game restart.");
@@ -279,22 +281,41 @@ public final class CompatToggles {
         return readEarly(id, value.getDefault());
     }
 
+    /** The file is parsed once; before the config loads every toggle used to re-open and re-parse it. */
+    private static volatile Map<String, Boolean> earlyValues;
+
     private static boolean readEarly(String id, boolean fallback) {
-        Path path = FMLPaths.CONFIGDIR.get().resolve(FILE_NAME);
+        Map<String, Boolean> values = earlyValues;
+        if (values == null) {
+            values = parseEarly();
+            earlyValues = values;
+        }
+        return values.getOrDefault(id, fallback);
+    }
+
+    private static Map<String, Boolean> parseEarly() {
+        Map<String, Boolean> values = new java.util.HashMap<>();
+        Path path = ConfigFiles.file(FILE_NAME);
         if (!Files.isRegularFile(path)) {
-            return fallback;
+            path = FMLPaths.CONFIGDIR.get().resolve(FILE_NAME);
+        }
+        if (!Files.isRegularFile(path)) {
+            return values;
         }
         try (FileConfig config = FileConfig.of(path)) {
             config.load();
             for (String section : new String[]{"compats", "solar_panels", "industrial_foregoing_addons", "oritech", "purity", "forcecraft", "aura_converter"}) {
-                Object found = config.get(section + "." + id);
-                if (found instanceof Boolean bool) {
-                    return bool;
+                if (config.get(section) instanceof com.electronwill.nightconfig.core.UnmodifiableConfig entries) {
+                    for (com.electronwill.nightconfig.core.UnmodifiableConfig.Entry entry : entries.entrySet()) {
+                        if (entry.getValue() instanceof Boolean bool) {
+                            values.putIfAbsent(entry.getKey(), bool);
+                        }
+                    }
                 }
             }
         } catch (RuntimeException exception) {
-            return fallback;
+            return new java.util.HashMap<>();
         }
-        return fallback;
+        return values;
     }
 }

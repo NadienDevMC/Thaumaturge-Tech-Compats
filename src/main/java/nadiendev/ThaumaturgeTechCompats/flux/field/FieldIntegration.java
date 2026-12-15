@@ -25,7 +25,7 @@ public final class FieldIntegration {
         FieldRegistry.BLOCK_ENTITIES.register(modBus);
         FieldRegistry.ARMOR_MATERIALS.register(modBus);
         modBus.addListener(ThrusterNetwork::register);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, FieldConfig.SPEC, FieldConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, FieldConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(FieldConfig.FILE_NAME));
     }
 
     public static boolean enabled(FluxTier tier) {

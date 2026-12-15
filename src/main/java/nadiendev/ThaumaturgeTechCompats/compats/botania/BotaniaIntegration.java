@@ -80,11 +80,11 @@ public final class BotaniaIntegration {
             return;
         }
         if (spreadersActive()) {
-            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BotaniaSpreaderConfig.SPEC, BotaniaSpreaderConfig.FILE_NAME);
+            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BotaniaSpreaderConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(BotaniaSpreaderConfig.FILE_NAME));
             BotaniaSpreaderRegistry.register(modBus);
         }
         if (wandActive()) {
-            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, BotaniaWandConfig.SPEC, BotaniaWandConfig.FILE_NAME);
+            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, BotaniaWandConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(BotaniaWandConfig.FILE_NAME));
             BotaniaWandRegistry.register(modBus);
         }
     }

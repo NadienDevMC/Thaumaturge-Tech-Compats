@@ -14,6 +14,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class EdibleIntegration {
@@ -29,10 +31,11 @@ public final class EdibleIntegration {
     private EdibleIntegration() {
     }
 
-    public static void register(IEventBus modBus) {
+    public static void register(IEventBus modBus, ModContainer container) {
         if (!CompatToggles.enabled(TOGGLE)) {
             return;
         }
+        container.registerConfig(ModConfig.Type.COMMON, EdibleConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(EdibleConfig.FILE_NAME));
         EdibleItems.register(modBus);
         SERIALIZERS.register(modBus);
         modBus.addListener(EventPriority.LOWEST, RegisterEvent.class, EdibleEverything::register);

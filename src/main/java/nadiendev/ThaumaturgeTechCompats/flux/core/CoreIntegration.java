@@ -24,7 +24,7 @@ public final class CoreIntegration {
         CoreRegistry.BLOCKS.register(modBus);
         CoreRegistry.ITEMS.register(modBus);
         CoreRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CoreConfig.SPEC, CoreConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CoreConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(CoreConfig.FILE_NAME));
     }
 
     public static List<String> toggleIds() {

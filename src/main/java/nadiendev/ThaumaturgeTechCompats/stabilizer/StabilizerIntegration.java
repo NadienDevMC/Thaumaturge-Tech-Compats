@@ -53,7 +53,7 @@ public final class StabilizerIntegration {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(StabilizerIntegration::addBlocksToBlockEntity);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, DeviceConfig.SPEC, "thaumaturgetechcompats-devices.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, DeviceConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path("thaumaturgetechcompats-devices.toml"));
     }
 
     public static DeferredBlock<BlockNodeStabilizer> block(StabilizerTier tier) {

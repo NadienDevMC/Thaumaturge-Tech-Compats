@@ -36,8 +36,8 @@ public final class CrucifixIntegration {
     public static void register(IEventBus modBus) {
         CrucifixRegistry.register(modBus);
         modBus.addListener(CrucifixNetwork::register);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CrucifixConfig.SPEC, CrucifixConfig.FILE_NAME);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, CrucifixClientConfig.SPEC, CrucifixClientConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CrucifixConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(CrucifixConfig.FILE_NAME));
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, CrucifixClientConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(CrucifixClientConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

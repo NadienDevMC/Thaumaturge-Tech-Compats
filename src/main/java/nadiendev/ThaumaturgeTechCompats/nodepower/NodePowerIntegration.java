@@ -16,7 +16,7 @@ public final class NodePowerIntegration {
         NodePowerRegistry.BLOCKS.register(modBus);
         NodePowerRegistry.ITEMS.register(modBus);
         NodePowerRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, NodePowerConfig.SPEC, NodePowerConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, NodePowerConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(NodePowerConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

@@ -50,7 +50,7 @@ public final class FarmersDelightTaintedIntegration {
         if (!isLoaded() || (!CompatToggles.enabled(TOGGLE_FOOD) && !CompatToggles.enabled(TOGGLE_KNIVES) && !CompatToggles.enabled(TOGGLE_FLUX_KNIFE))) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, FarmersDelightTaintedConfig.SPEC, FarmersDelightTaintedConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, FarmersDelightTaintedConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(FarmersDelightTaintedConfig.FILE_NAME));
         foodRegistered = FarmersDelightTaintedConfig.foodEnabled();
         knivesRegistered = FarmersDelightTaintedConfig.knivesEnabled();
         fluxKnifeRegistered = FarmersDelightTaintedConfig.fluxKnifeEnabled();
