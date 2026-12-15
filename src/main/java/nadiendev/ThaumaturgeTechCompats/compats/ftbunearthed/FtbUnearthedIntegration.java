@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.ftbunearthed;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -34,7 +35,7 @@ public final class FtbUnearthedIntegration {
         if (!isLoaded() || !CompatToggles.enabled(CompatToggles.FTB_UNEARTHED)) {
             return;
         }
-        container.registerConfig(ModConfig.Type.STARTUP, FtbUnearthedConfig.SPEC, FtbUnearthedConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, FtbUnearthedConfig.SPEC, ConfigFiles.path(FtbUnearthedConfig.FILE_NAME));
         FtbUnearthedItems.register(modBus);
     }
 

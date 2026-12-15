@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.voidminers;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import nadiendev.voidminersremastered.config.FeatureConfig;
 import net.minecraft.core.registries.Registries;
@@ -116,7 +117,7 @@ public final class VoidMinersMagicalIntegration {
         if (!anyEnabled()) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, VoidMinersMagicalConfig.SPEC, VoidMinersMagicalConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, VoidMinersMagicalConfig.SPEC, ConfigFiles.path(VoidMinersMagicalConfig.FILE_NAME));
         VoidMinersMagicalRegistry.register(modBus);
         FeatureConfig.load();
         modBus.addListener(VoidMinersMagicalIntegration::addValidBlocks);

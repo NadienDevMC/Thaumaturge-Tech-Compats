@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.flux.gear;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.flux.FluxTier;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -23,7 +24,7 @@ public final class GearIntegration {
 
     public static void register(IEventBus modBus) {
         GearRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, GearConfig.SPEC, GearConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, GearConfig.SPEC, ConfigFiles.path(GearConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

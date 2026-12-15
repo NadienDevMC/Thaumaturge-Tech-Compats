@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.nodepower;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.CreativeModeTab;
@@ -16,7 +17,7 @@ public final class NodePowerIntegration {
         NodePowerRegistry.BLOCKS.register(modBus);
         NodePowerRegistry.ITEMS.register(modBus);
         NodePowerRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, NodePowerConfig.SPEC, NodePowerConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, NodePowerConfig.SPEC, ConfigFiles.path(NodePowerConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.ftbunearthed.magical;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.ftbunearthed.FtbUnearthedIntegration;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.core.registries.Registries;
@@ -58,7 +59,7 @@ public final class MagicalUneartherIntegration {
         if (!active()) {
             return;
         }
-        container.registerConfig(ModConfig.Type.COMMON, MagicalUneartherConfig.SPEC, MagicalUneartherConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, MagicalUneartherConfig.SPEC, ConfigFiles.path(MagicalUneartherConfig.FILE_NAME));
         MagicalUneartherRegistry.register(modBus);
         modBus.addListener(MagicalUneartherIntegration::addValidBlocks);
     }

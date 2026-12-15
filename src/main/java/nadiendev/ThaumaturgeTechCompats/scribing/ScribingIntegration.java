@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.scribing;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.CreativeModeTab;
@@ -14,7 +15,7 @@ public final class ScribingIntegration {
 
     public static void register(IEventBus modBus) {
         ScribingRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ScribingConfig.SPEC, "thaumaturgetechcompats-scribing.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ScribingConfig.SPEC, ConfigFiles.path("thaumaturgetechcompats-scribing.toml"));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

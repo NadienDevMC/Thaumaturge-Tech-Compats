@@ -1,5 +1,19 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.11-26.1.2] 15/12/2026 12:00
+
+### Changes
+- Edible copies of every item of Minecraft and of the compatible mods are now optional and off by default (`edible_everything` in `config/ThaumaturgeTechCompats/thaumaturgetechcompats-compats.toml`). This cuts the loading time and the creative tab pages in JEI and EMI. Anyone who had the copies of "everything" loses them when updating; turn `edible_everything` on and restart to get them back.
+- The Edible Items catalog (tools, weapons, ingots, gems, doors and goggles) is not affected.
+
+### Additions
+- New config `config/ThaumaturgeTechCompats/thaumaturgetechcompats-edible.toml` with the `extra_items` list (ids like `minecraft:stick`): those items get an edible copy even with `edible_everything` off. Unknown ids, air and items that already have an edible version are ignored with a warning in the log.
+- The log now says how many edible copies were registered and how long it took.
+- All the configs now live in `config/ThaumaturgeTechCompats/` instead of loose in `config/`. The old `thaumaturgetechcompats-*.toml` files are moved there automatically the first time the game starts (a file that already exists in the new folder is never overwritten).
+
+### Fixes
+- Faster names and tooltips of edible items: the original item is no longer rebuilt on every name lookup.
+
 ## 🚀 [1.0.10-26.1.2] 13/12/2026 19:18
 
 ### Additions

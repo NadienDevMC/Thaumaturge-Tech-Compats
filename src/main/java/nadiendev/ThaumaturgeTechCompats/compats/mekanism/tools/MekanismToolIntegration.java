@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.mekanism.tools;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -42,7 +43,7 @@ public final class MekanismToolIntegration {
         if (!isLoaded() || !CompatToggles.enabled(TOGGLE)) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, MekanismToolConfig.SPEC, MekanismToolConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, MekanismToolConfig.SPEC, ConfigFiles.path(MekanismToolConfig.FILE_NAME));
         MekanismToolRegistry.register(modBus);
         NeoForge.EVENT_BUS.addListener(MekanismToolBehavior::onAttributes);
         registered = true;

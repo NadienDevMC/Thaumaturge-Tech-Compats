@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.jar;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
@@ -20,7 +21,7 @@ public final class JarIntegration {
     public static void register(IEventBus modBus) {
         JarRegistry.BLOCKS.register(modBus);
         JarRegistry.ITEMS.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JarConfig.SPEC, "thaumaturgetechcompats-jars.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, JarConfig.SPEC, ConfigFiles.path("thaumaturgetechcompats-jars.toml"));
         modBus.addListener(JarIntegration::registerCapabilities);
     }
 

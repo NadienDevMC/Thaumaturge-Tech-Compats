@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.planetary.crucifix;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import nadiendev.ThaumaturgeTechCompats.planetary.PlanetaryTier;
@@ -36,8 +37,8 @@ public final class CrucifixIntegration {
     public static void register(IEventBus modBus) {
         CrucifixRegistry.register(modBus);
         modBus.addListener(CrucifixNetwork::register);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CrucifixConfig.SPEC, CrucifixConfig.FILE_NAME);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, CrucifixClientConfig.SPEC, CrucifixClientConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CrucifixConfig.SPEC, ConfigFiles.path(CrucifixConfig.FILE_NAME));
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, CrucifixClientConfig.SPEC, ConfigFiles.path(CrucifixClientConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

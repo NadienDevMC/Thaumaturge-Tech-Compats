@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.flux.field;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import nadiendev.ThaumaturgeTechCompats.flux.FluxComponents;
@@ -25,7 +26,7 @@ public final class FieldIntegration {
         FieldRegistry.ITEMS.register(modBus);
         FieldRegistry.BLOCK_ENTITIES.register(modBus);
         modBus.addListener(ThrusterNetwork::register);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, FieldConfig.SPEC, FieldConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, FieldConfig.SPEC, ConfigFiles.path(FieldConfig.FILE_NAME));
     }
 
     public static boolean enabled(FluxTier tier) {

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.stabilizer;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockNodeStabilizer;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
@@ -52,7 +53,7 @@ public final class StabilizerIntegration {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(StabilizerIntegration::addBlocksToBlockEntity);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, DeviceConfig.SPEC, "thaumaturgetechcompats-devices.toml");
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, DeviceConfig.SPEC, ConfigFiles.path("thaumaturgetechcompats-devices.toml"));
     }
 
     public static DeferredBlock<BlockNodeStabilizer> block(StabilizerTier tier) {

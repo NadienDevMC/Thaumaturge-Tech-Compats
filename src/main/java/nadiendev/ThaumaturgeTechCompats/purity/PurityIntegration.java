@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.purity;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.purity.biome.BiomePurificationConfig;
 import nadiendev.ThaumaturgeTechCompats.purity.warp.WarpPotionConfig;
 import net.minecraft.data.DataGenerator;
@@ -21,9 +22,9 @@ public final class PurityIntegration {
         PurityRegistry.ITEMS.register(modBus);
         PurityRegistry.ENTITIES.register(modBus);
         ModContainer container = ModLoadingContext.get().getActiveContainer();
-        container.registerConfig(ModConfig.Type.COMMON, PurityConfig.SPEC, PurityConfig.FILE_NAME);
-        container.registerConfig(ModConfig.Type.COMMON, BiomePurificationConfig.SPEC, BiomePurificationConfig.FILE_NAME);
-        container.registerConfig(ModConfig.Type.COMMON, WarpPotionConfig.SPEC, WarpPotionConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, PurityConfig.SPEC, ConfigFiles.path(PurityConfig.FILE_NAME));
+        container.registerConfig(ModConfig.Type.COMMON, BiomePurificationConfig.SPEC, ConfigFiles.path(BiomePurificationConfig.FILE_NAME));
+        container.registerConfig(ModConfig.Type.COMMON, WarpPotionConfig.SPEC, ConfigFiles.path(WarpPotionConfig.FILE_NAME));
         modBus.addListener(PurityIntegration::onCommonSetup);
     }
 

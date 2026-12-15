@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.infusion;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -61,7 +62,7 @@ public final class InfusionIntegration {
         if (matrices || altar) {
             modBus.addListener(InfusionIntegration::addValidBlocks);
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, InfusionConfig.SPEC, InfusionConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, InfusionConfig.SPEC, ConfigFiles.path(InfusionConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

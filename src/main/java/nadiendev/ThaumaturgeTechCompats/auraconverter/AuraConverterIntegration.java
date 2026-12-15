@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.auraconverter;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -24,7 +25,7 @@ public final class AuraConverterIntegration {
         AuraConverterRegistry.BLOCK_ENTITIES.register(modBus);
         AuraConverterRegistry.MENUS.register(modBus);
         modBus.addListener(AuraConverterIntegration::registerCapabilities);
-        container.registerConfig(ModConfig.Type.COMMON, AuraConverterConfig.SPEC, AuraConverterConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, AuraConverterConfig.SPEC, ConfigFiles.path(AuraConverterConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

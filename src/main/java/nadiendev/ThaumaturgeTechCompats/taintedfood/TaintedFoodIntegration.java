@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.taintedfood;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -26,7 +27,7 @@ public final class TaintedFoodIntegration {
         if (!CompatToggles.enabled(TOGGLE)) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, TaintedFoodConfig.SPEC, TaintedFoodConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, TaintedFoodConfig.SPEC, ConfigFiles.path(TaintedFoodConfig.FILE_NAME));
         if (!TaintedFoodConfig.enabled()) {
             return;
         }

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.industrialforegoing.addons;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -49,7 +50,7 @@ public final class IndustrialForegoingAddonsIntegration {
         if (!isLoaded() || !CompatToggles.enabled(TOGGLE)) {
             return;
         }
-        container.registerConfig(ModConfig.Type.STARTUP, IndustrialForegoingAddonsConfig.SPEC, IndustrialForegoingAddonsConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, IndustrialForegoingAddonsConfig.SPEC, ConfigFiles.path(IndustrialForegoingAddonsConfig.FILE_NAME));
         IndustrialForegoingAddonItems.register(modBus);
     }
 

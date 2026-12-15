@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.flux.link;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import nadiendev.ThaumaturgeTechCompats.flux.FluxTier;
@@ -23,7 +24,7 @@ public final class LinkIntegration {
         LinkRegistry.BLOCKS.register(modBus);
         LinkRegistry.ITEMS.register(modBus);
         LinkRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, LinkConfig.SPEC, LinkConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, LinkConfig.SPEC, ConfigFiles.path(LinkConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

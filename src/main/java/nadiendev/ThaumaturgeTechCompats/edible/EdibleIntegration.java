@@ -1,10 +1,13 @@
 package nadiendev.ThaumaturgeTechCompats.edible;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.minecraft.data.DataGenerator;
@@ -16,6 +19,8 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class EdibleIntegration {
     public static final String TOGGLE = "edible_items";
+    /** Edible copies of every item of Minecraft and of the compatible mods. Off by default; see EdibleConfig.extraItems. */
+    public static final String EVERYTHING_TOGGLE = "edible_everything";
 
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ThaumaturgeTechCompats.MOD_ID);
@@ -33,10 +38,12 @@ public final class EdibleIntegration {
         if (!CompatToggles.enabled(TOGGLE)) {
             return;
         }
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, EdibleConfig.SPEC, ConfigFiles.path(EdibleConfig.FILE_NAME));
         EdibleItems.register(modBus);
         SERIALIZERS.register(modBus);
         modBus.addListener(EventPriority.LOWEST, RegisterEvent.class, EdibleEverything::register);
         modBus.addListener(EdibleEverything::modifyComponents);
+        modBus.addListener(EdibleEverything::checkExtras);
         registered = true;
     }
 

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.taintedfood.farmersdelight;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -50,7 +51,7 @@ public final class FarmersDelightTaintedIntegration {
         if (!isLoaded() || (!CompatToggles.enabled(TOGGLE_FOOD) && !CompatToggles.enabled(TOGGLE_KNIVES) && !CompatToggles.enabled(TOGGLE_FLUX_KNIFE))) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, FarmersDelightTaintedConfig.SPEC, FarmersDelightTaintedConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, FarmersDelightTaintedConfig.SPEC, ConfigFiles.path(FarmersDelightTaintedConfig.FILE_NAME));
         foodRegistered = FarmersDelightTaintedConfig.foodEnabled();
         knivesRegistered = FarmersDelightTaintedConfig.knivesEnabled();
         fluxKnifeRegistered = FarmersDelightTaintedConfig.fluxKnifeEnabled();

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.create.thaummotor;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import com.simibubi.create.api.stress.BlockStressValues;
 import nadiendev.ThaumaturgeTechCompats.compats.create.CreateIntegration;
 import nadiendev.ThaumaturgeTechCompats.compats.create.CreateToggles;
@@ -34,7 +35,7 @@ public final class ThaummotorIntegration {
                 registerClient(modBus);
             }
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ThaummotorConfig.SPEC, ThaummotorConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ThaummotorConfig.SPEC, ConfigFiles.path(ThaummotorConfig.FILE_NAME));
     }
 
     private static void registerClient(IEventBus modBus) {

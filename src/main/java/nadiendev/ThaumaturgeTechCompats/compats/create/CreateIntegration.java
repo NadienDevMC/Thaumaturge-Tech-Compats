@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.create;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.create.casing.CasingTier;
 import nadiendev.ThaumaturgeTechCompats.compats.create.casing.CreateCasings;
 import nadiendev.ThaumaturgeTechCompats.compats.create.data.CreateBlockStates;
@@ -40,7 +41,7 @@ public final class CreateIntegration {
         if (isLoaded()) {
             VariantBootstrap.register(modBus);
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CreateConfig.SPEC, CreateConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, CreateConfig.SPEC, ConfigFiles.path(CreateConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

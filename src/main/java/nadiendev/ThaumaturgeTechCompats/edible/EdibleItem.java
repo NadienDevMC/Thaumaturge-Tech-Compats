@@ -30,7 +30,12 @@ public class EdibleItem extends Item {
 
     private static final String APPLESKIN = "appleskin";
 
+    private static final ThreadLocal<DecimalFormat> SATURATION_FORMAT = ThreadLocal.withInitial(() -> new DecimalFormat("0.#"));
+
     private final EdibleEntry entry;
+    /** Built once, on first use (components are bound by then); the name is resolved from it on every call. */
+    private volatile ItemStack originalStack;
+    private volatile Component fallbackName;
 
     public EdibleItem(EdibleEntry entry, Properties properties) {
         super(properties);
@@ -39,10 +44,18 @@ public class EdibleItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        Component original = BuiltInRegistries.ITEM.getOptional(entry.original())
-                .map(item -> new ItemStack(item).getHoverName())
-                .orElseGet(() -> Component.translatable(entry.original().toLanguageKey("item")));
-        return Component.translatable(NAME_KEY, original);
+        ItemStack prototype = originalStack;
+        Component fallback = fallbackName;
+        if (prototype == null && fallback == null) {
+            Item item = BuiltInRegistries.ITEM.getOptional(entry.original()).orElse(null);
+            if (item != null) {
+                originalStack = prototype = new ItemStack(item);
+            } else {
+                fallbackName = fallback = Component.translatable(entry.original().toLanguageKey("item"));
+            }
+        }
+        // The stack is only a holder of the original item; the name is still resolved from it on each call
+        return Component.translatable(NAME_KEY, prototype != null ? prototype.getHoverName() : fallback);
     }
 
     /** Food value and effects with their seconds, since vanilla food tooltips show neither. */
@@ -58,7 +71,7 @@ public class EdibleItem extends Item {
             int drumsticks = food.nutrition() / 2;
             tooltip.accept((drumsticks == 1 ? Component.translatable(FOOD_ONE_KEY) : Component.translatable(FOOD_KEY, drumsticks))
                     .withStyle(ChatFormatting.GOLD));
-            tooltip.accept(Component.translatable(SATURATION_KEY, new DecimalFormat("0.#").format(food.saturation()))
+            tooltip.accept(Component.translatable(SATURATION_KEY, SATURATION_FORMAT.get().format(food.saturation()))
                     .withStyle(ChatFormatting.GOLD));
         }
         Consumable consumable = stack.get(DataComponents.CONSUMABLE);

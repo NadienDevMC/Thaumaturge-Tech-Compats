@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.flux.charger;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import nadiendev.ThaumaturgeTechCompats.flux.FluxTier;
 import net.minecraft.data.DataGenerator;
@@ -21,7 +22,7 @@ public final class ChargerIntegration {
         ChargerRegistry.BLOCKS.register(modBus);
         ChargerRegistry.ITEMS.register(modBus);
         ChargerRegistry.BLOCK_ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ChargerConfig.SPEC, ChargerConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ChargerConfig.SPEC, ConfigFiles.path(ChargerConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

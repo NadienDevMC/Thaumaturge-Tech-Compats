@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.industrialforegoing.drill;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -45,7 +46,7 @@ public final class MagicalInfinityDrillIntegration {
         if (!isLoaded() || !CompatToggles.enabled(CompatToggles.INDUSTRIAL_FOREGOING) || !CompatToggles.enabled(CompatToggles.MAGIC_INFINITY_DRILL)) {
             return;
         }
-        container.registerConfig(ModConfig.Type.STARTUP, MagicalInfinityDrillConfig.SPEC, MagicalInfinityDrillConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, MagicalInfinityDrillConfig.SPEC, ConfigFiles.path(MagicalInfinityDrillConfig.FILE_NAME));
         MagicalInfinityDrillRegistry.COMPONENTS.register(modBus);
         MagicalInfinityDrillRegistry.ITEMS.register(modBus);
         modBus.addListener(MagicalInfinityDrillIntegration::onModifyDefaults);

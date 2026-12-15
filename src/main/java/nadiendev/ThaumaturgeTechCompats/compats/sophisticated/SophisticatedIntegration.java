@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.sophisticated;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.sophisticated.arcane.ArcaneUpgradeRegistry;
 import nadiendev.ThaumaturgeTechCompats.compats.sophisticated.backpack.BackpackTierRegistry;
 import nadiendev.ThaumaturgeTechCompats.compats.sophisticated.stack.StackUpgradeRegistry;
@@ -72,7 +73,7 @@ public final class SophisticatedIntegration {
             return;
         }
         ModContainer container = ModLoadingContext.get().getActiveContainer();
-        container.registerConfig(ModConfig.Type.STARTUP, SophisticatedConfig.SPEC, SophisticatedConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.STARTUP, SophisticatedConfig.SPEC, ConfigFiles.path(SophisticatedConfig.FILE_NAME));
         if (stack) {
             StackUpgradeRegistry.register(modBus);
         }

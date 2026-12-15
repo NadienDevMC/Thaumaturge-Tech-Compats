@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.avaritia.machines;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import committee.nova.mods.avaritia.init.registry.ModTileEntities;
 import nadiendev.ThaumaturgeTechCompats.config.AvaritiaContent;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
@@ -32,7 +33,7 @@ public final class AvaritiaMachinesIntegration {
         }
         AvaritiaMachinesRegistry.register(modBus);
         modBus.addListener(AvaritiaMachinesIntegration::addValidBlocks);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, AvaritiaMachinesConfig.SPEC, AvaritiaMachinesConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, AvaritiaMachinesConfig.SPEC, ConfigFiles.path(AvaritiaMachinesConfig.FILE_NAME));
     }
 
     public static List<Block> blocks() {

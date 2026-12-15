@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.braincharger.BrainChargerIntegration;
 import nadiendev.ThaumaturgeTechCompats.config.CompatToggles;
 import nadiendev.ThaumaturgeTechCompats.config.ThaumaturgeTechCompatsConfig;
@@ -62,11 +63,12 @@ public class ThaumaturgeTechCompats {
     public static final String MOD_ID = "thaumaturgetechcompats";
 
     public ThaumaturgeTechCompats(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, ThaumaturgeTechCompatsConfig.SPEC);
-        container.registerConfig(ModConfig.Type.COMMON, CompatToggles.SPEC, CompatToggles.FILE_NAME);
-        container.registerConfig(ModConfig.Type.CLIENT, RiftJarClientConfig.SPEC, RiftJarClientConfig.FILE_NAME);
+        ConfigFiles.migrate();
+        container.registerConfig(ModConfig.Type.COMMON, ThaumaturgeTechCompatsConfig.SPEC, ConfigFiles.path(MOD_ID + "-common.toml"));
+        container.registerConfig(ModConfig.Type.COMMON, CompatToggles.SPEC, ConfigFiles.path(CompatToggles.FILE_NAME));
+        container.registerConfig(ModConfig.Type.CLIENT, RiftJarClientConfig.SPEC, ConfigFiles.path(RiftJarClientConfig.FILE_NAME));
         container.registerConfig(ModConfig.Type.CLIENT, nadiendev.ThaumaturgeTechCompats.tooltip.ItemPreviewConfig.SPEC,
-                nadiendev.ThaumaturgeTechCompats.tooltip.ItemPreviewConfig.FILE_NAME);
+                ConfigFiles.path(nadiendev.ThaumaturgeTechCompats.tooltip.ItemPreviewConfig.FILE_NAME));
         ModConditions.CONDITIONS.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("create") && net.neoforged.fml.ModList.get().isLoaded("ponder") && net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) {
             registerPonder(modBus);
@@ -79,7 +81,7 @@ public class ThaumaturgeTechCompats {
 
         JarIntegration.register(modBus);
         FluxComponents.COMPONENTS.register(modBus);
-        container.registerConfig(ModConfig.Type.COMMON, FluxConfig.SPEC, FluxConfig.FILE_NAME);
+        container.registerConfig(ModConfig.Type.COMMON, FluxConfig.SPEC, ConfigFiles.path(FluxConfig.FILE_NAME));
         NodePowerIntegration.register(modBus);
         CoreIntegration.register(modBus);
         LinkIntegration.register(modBus);

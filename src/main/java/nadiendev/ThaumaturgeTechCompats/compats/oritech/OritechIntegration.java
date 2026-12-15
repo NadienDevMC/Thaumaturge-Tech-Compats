@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.oritech;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.oritech.processing.OritechProcessingIntegration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -33,7 +34,7 @@ public final class OritechIntegration {
         if (!OritechFeatures.loaded() || !OritechFeatures.master()) {
             return;
         }
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, OritechConfig.SPEC, OritechConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, OritechConfig.SPEC, ConfigFiles.path(OritechConfig.FILE_NAME));
         OritechRegistry.registerAll();
         OritechRegistry.BLOCKS.register(modBus);
         OritechRegistry.ITEMS.register(modBus);

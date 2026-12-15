@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.industrialforegoing;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.industrialforegoing.laser.MagicalLaserRegistry;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -27,7 +28,7 @@ public final class IndustrialForegoingIntegration {
     }
 
     public static void register(IEventBus modBus) {
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, IndustrialForegoingConfig.SPEC, IndustrialForegoingConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, IndustrialForegoingConfig.SPEC, ConfigFiles.path(IndustrialForegoingConfig.FILE_NAME));
         if (loaded()) {
             MagicalLaserRegistry.register(modBus);
         }

@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.planetary.pearl;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.registry.TierOrder;
 import nadiendev.ThaumaturgeTechCompats.planetary.PlanetaryTier;
 import net.minecraft.data.DataGenerator;
@@ -17,7 +18,7 @@ public final class PearlIntegration {
     public static void register(IEventBus modBus) {
         PearlRegistry.ITEMS.register(modBus);
         PearlRegistry.ENTITIES.register(modBus);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, PearlConfig.SPEC, PearlConfig.FILE_NAME);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, PearlConfig.SPEC, ConfigFiles.path(PearlConfig.FILE_NAME));
     }
 
     public static void fillCreativeTab(CreativeModeTab.Output output) {

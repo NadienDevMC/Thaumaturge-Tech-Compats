@@ -1,5 +1,6 @@
 package nadiendev.ThaumaturgeTechCompats.compats.botania;
 
+import nadiendev.ThaumaturgeTechCompats.config.ConfigFiles;
 import nadiendev.ThaumaturgeTechCompats.compats.botania.spreader.BotaniaSpreaderAssets;
 import nadiendev.ThaumaturgeTechCompats.compats.botania.spreader.BotaniaSpreaderConfig;
 import nadiendev.ThaumaturgeTechCompats.compats.botania.spreader.BotaniaSpreaderContent;
@@ -80,11 +81,11 @@ public final class BotaniaIntegration {
             return;
         }
         if (spreadersActive()) {
-            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BotaniaSpreaderConfig.SPEC, BotaniaSpreaderConfig.FILE_NAME);
+            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, BotaniaSpreaderConfig.SPEC, ConfigFiles.path(BotaniaSpreaderConfig.FILE_NAME));
             BotaniaSpreaderRegistry.register(modBus);
         }
         if (wandActive()) {
-            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, BotaniaWandConfig.SPEC, BotaniaWandConfig.FILE_NAME);
+            ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, BotaniaWandConfig.SPEC, ConfigFiles.path(BotaniaWandConfig.FILE_NAME));
             BotaniaWandRegistry.register(modBus);
         }
     }
