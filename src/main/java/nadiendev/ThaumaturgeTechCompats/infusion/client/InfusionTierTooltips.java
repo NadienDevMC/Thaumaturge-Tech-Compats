@@ -27,8 +27,11 @@ public final class InfusionTierTooltips {
     @SubscribeEvent
     public static void onRecipesUpdated(RecipesUpdatedEvent event) {
         Set<Item> items = new HashSet<>();
-        for (RecipeHolder<InfusionRecipe> holder : event.getRecipeManager().getAllRecipesFor(TTRecipeTypes.INFUSION.get())) {
-            items.add(holder.value().resultItem().getItem());
+        for (RecipeHolder<?> holder : event.getRecipeManager().getAllRecipesFor(TTRecipeTypes.INFUSION.get())) {
+            // Other mods (Gadomancy's disguise recipe) reuse this recipe type without being an InfusionRecipe
+            if (holder.value() instanceof InfusionRecipe recipe) {
+                items.add(recipe.resultItem().getItem());
+            }
         }
         results = items;
     }

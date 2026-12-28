@@ -43,7 +43,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:flux_storage_core_alchemical_brass",
+    "thaumaturgetechcompats:flux_storage_core_thaumium",
     "thaumaturge:base_artifice",
     "thaumaturge:base_eldritch"
   ],

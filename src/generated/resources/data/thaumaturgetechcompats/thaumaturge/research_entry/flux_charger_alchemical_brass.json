@@ -39,11 +39,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:flux_charger_thaumium",
+    "thaumaturgetechcompats:tech",
     "thaumaturge:base_infusion",
     "thaumaturge:metallurgy@1"
   ],
-  "row": 2,
+  "row": 0,
   "stages": [
     {
       "required_knowledge": [

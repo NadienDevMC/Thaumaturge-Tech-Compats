@@ -207,7 +207,12 @@ public class VoidMinersMagicalContent implements DataProvider {
 
     private static JsonObject upgradesEntry(VoidMinersMagicalTier tier, boolean solar) {
         String name = tier.upgradesEntry(solar);
-        VoidMinersMagicalTier previous = tier.previous();
+        // Book order is Alchemical Brass -> Thaumium -> Void Metal (not the enum order used by recipes and toggles)
+        VoidMinersMagicalTier previous = switch (tier) {
+            case ALCHEMICAL_BRASS -> null;
+            case THAUMIUM -> VoidMinersMagicalTier.ALCHEMICAL_BRASS;
+            case VOID_METAL -> VoidMinersMagicalTier.THAUMIUM;
+        };
         List<String> parents = new ArrayList<>();
         parents.add(MOD + ":" + entryName(tier, solar));
         if (previous != null) {
@@ -255,9 +260,9 @@ public class VoidMinersMagicalContent implements DataProvider {
 
     private static List<String> parents(VoidMinersMagicalTier tier, boolean solar) {
         return switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, MOD + ":" + FluxJarContent.ENTRY, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
-            case ALCHEMICAL_BRASS -> List.of(MOD + ":" + entryName(VoidMinersMagicalTier.THAUMIUM, solar), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case VOID_METAL -> List.of(MOD + ":" + entryName(VoidMinersMagicalTier.ALCHEMICAL_BRASS, solar), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
+            case ALCHEMICAL_BRASS -> List.of(TechCategory.HEADER_ID, MOD + ":" + FluxJarContent.ENTRY, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + entryName(VoidMinersMagicalTier.ALCHEMICAL_BRASS, solar), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> List.of(MOD + ":" + entryName(VoidMinersMagicalTier.THAUMIUM, solar), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
         };
     }
 

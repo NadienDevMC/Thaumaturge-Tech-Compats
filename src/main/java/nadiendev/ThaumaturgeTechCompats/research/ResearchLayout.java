@@ -79,8 +79,8 @@ public final class ResearchLayout {
         put(map, CreativeSection.ORITECH, "oritech_void_addons", 2, 4);
         put(map, CreativeSection.ORITECH, "oritech_unholy_intelligence", 4, 0);
         // Mekanism
-        put(map, CreativeSection.MEKANISM, "mekanismtools_thaumium", 0, 0);
-        put(map, CreativeSection.MEKANISM, "mekanismtools_alchemical_brass", 0, 2);
+        put(map, CreativeSection.MEKANISM, "mekanismtools_alchemical_brass", 0, 0);
+        put(map, CreativeSection.MEKANISM, "mekanismtools_thaumium", 0, 2);
         put(map, CreativeSection.MEKANISM, "mekanismtools_void", 0, 4);
         // Industrial F.
         put(map, CreativeSection.FOREGOING, "industrialforegoing_addons_brass", 0, 0);
@@ -94,8 +94,8 @@ public final class ResearchLayout {
         put(map, CreativeSection.FTB, "ftbunearthed_brass_brush", 0, 0);
         put(map, CreativeSection.FTB, "ftbunearthed_thaumium_brush", 0, 2);
         put(map, CreativeSection.FTB, "ftbunearthed_void_brush", 0, 4);
-        put(map, CreativeSection.FTB, "ftbunearthed_magical_thaumium", 2, 0);
-        put(map, CreativeSection.FTB, "ftbunearthed_magical_alchemical_brass", 2, 2);
+        put(map, CreativeSection.FTB, "ftbunearthed_magical_alchemical_brass", 2, 0);
+        put(map, CreativeSection.FTB, "ftbunearthed_magical_thaumium", 2, 2);
         put(map, CreativeSection.FTB, "ftbunearthed_magical_void_metal", 2, 4);
         // Solar Flux
         put(map, CreativeSection.SOLAR_FLUX, "solarflux_alchemical", 0, 0);
@@ -115,38 +115,38 @@ public final class ResearchLayout {
         put(map, CreativeSection.BOTANIA, "botania_spreaders", 0, 0);
         put(map, CreativeSection.BOTANIA, "botania_wand", 2, 0);
         // Void Miners
-        put(map, CreativeSection.VOID, "voidminers_magical_miner_thaumium", 0, 0);
-        put(map, CreativeSection.VOID, "voidminers_magical_miner_alchemical_brass", 0, 2);
+        put(map, CreativeSection.VOID, "voidminers_magical_miner_alchemical_brass", 0, 0);
+        put(map, CreativeSection.VOID, "voidminers_magical_miner_thaumium", 0, 2);
         put(map, CreativeSection.VOID, "voidminers_magical_miner_void_metal", 0, 4);
-        put(map, CreativeSection.VOID, "voidminers_magical_miner_upgrades_thaumium", 2, 0);
-        put(map, CreativeSection.VOID, "voidminers_magical_miner_upgrades_alchemical_brass", 2, 2);
+        put(map, CreativeSection.VOID, "voidminers_magical_miner_upgrades_alchemical_brass", 2, 0);
+        put(map, CreativeSection.VOID, "voidminers_magical_miner_upgrades_thaumium", 2, 2);
         put(map, CreativeSection.VOID, "voidminers_magical_miner_upgrades_void_metal", 2, 4);
-        put(map, CreativeSection.VOID, "voidminers_magical_solar_thaumium", 4, 0);
-        put(map, CreativeSection.VOID, "voidminers_magical_solar_alchemical_brass", 4, 2);
+        put(map, CreativeSection.VOID, "voidminers_magical_solar_alchemical_brass", 4, 0);
+        put(map, CreativeSection.VOID, "voidminers_magical_solar_thaumium", 4, 2);
         put(map, CreativeSection.VOID, "voidminers_magical_solar_void_metal", 4, 4);
-        put(map, CreativeSection.VOID, "voidminers_magical_solar_upgrades_thaumium", 6, 0);
-        put(map, CreativeSection.VOID, "voidminers_magical_solar_upgrades_alchemical_brass", 6, 2);
+        put(map, CreativeSection.VOID, "voidminers_magical_solar_upgrades_alchemical_brass", 6, 0);
+        put(map, CreativeSection.VOID, "voidminers_magical_solar_upgrades_thaumium", 6, 2);
         put(map, CreativeSection.VOID, "voidminers_magical_solar_upgrades_void_metal", 6, 4);
         // Nodes & Flux
         put(map, CreativeSection.NODES, "node_power_flux_jar", 0, 0);
         put(map, CreativeSection.NODES, "node_power_rift_jar", 0, 2);
         // Flux Network
         put(map, CreativeSection.FLUX_NETWORK, "flux_rift_extractor", 0, 0);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_transmission_link", 0, 2);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_transmission_link_alchemical_brass", 0, 4);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_transmission_link_alchemical_brass", 0, 2);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_transmission_link", 0, 4);
         put(map, CreativeSection.FLUX_NETWORK, "flux_transmission_link_void_metal", 0, 6);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_storage_core_thaumium", 2, 0);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_storage_core_alchemical_brass", 2, 2);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_storage_core_alchemical_brass", 2, 0);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_storage_core_thaumium", 2, 2);
         put(map, CreativeSection.FLUX_NETWORK, "flux_storage_core_void_metal", 2, 4);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_charger_thaumium", 4, 0);
-        put(map, CreativeSection.FLUX_NETWORK, "flux_charger_alchemical_brass", 4, 2);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_charger_alchemical_brass", 4, 0);
+        put(map, CreativeSection.FLUX_NETWORK, "flux_charger_thaumium", 4, 2);
         put(map, CreativeSection.FLUX_NETWORK, "flux_charger_void_metal", 4, 4);
         // Flux Gear
-        put(map, CreativeSection.FLUX_GEAR, "field_shield_thaumium", 0, 0);
-        put(map, CreativeSection.FLUX_GEAR, "field_shield_alchemical_brass", 0, 2);
+        put(map, CreativeSection.FLUX_GEAR, "field_shield_alchemical_brass", 0, 0);
+        put(map, CreativeSection.FLUX_GEAR, "field_shield_thaumium", 0, 2);
         put(map, CreativeSection.FLUX_GEAR, "field_shield_void_metal", 0, 4);
-        put(map, CreativeSection.FLUX_GEAR, "field_terraformer_thaumium", 2, 0);
-        put(map, CreativeSection.FLUX_GEAR, "field_terraformer_alchemical_brass", 2, 2);
+        put(map, CreativeSection.FLUX_GEAR, "field_terraformer_alchemical_brass", 2, 0);
+        put(map, CreativeSection.FLUX_GEAR, "field_terraformer_thaumium", 2, 2);
         put(map, CreativeSection.FLUX_GEAR, "field_terraformer_void_metal", 2, 4);
         put(map, CreativeSection.FLUX_GEAR, "field_flight_thruster", 4, 0);
         put(map, CreativeSection.FLUX_GEAR, "flux_portable_void_siphon", 6, 0);
@@ -155,8 +155,8 @@ public final class ResearchLayout {
         put(map, CreativeSection.FOOD_TAINTED, "tainted_food", 0, 0);
         // Farmers Delight
         put(map, CreativeSection.FOOD_FARMERS, "tainted_farmersdelight_food", 0, 0);
-        put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_thaumium_knife", 2, 0);
-        put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_alchemical_brass_knife", 2, 2);
+        put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_alchemical_brass_knife", 2, 0);
+        put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_thaumium_knife", 2, 2);
         put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_void_metal_knife", 2, 4);
         put(map, CreativeSection.FOOD_FARMERS, "farmersdelight_flux_knife", 2, 6);
         // Purity (positions unchanged)
@@ -174,8 +174,8 @@ public final class ResearchLayout {
         put(map, CreativeSection.METALS, "extra_metals", 0, 0);
         // Extras: the Tech header and everything without its own creative tab
         put(map, CreativeSection.EXTRAS, "tech", 0, 0);
-        put(map, CreativeSection.EXTRAS, "aura_converter_thaumium", 0, 2);
-        put(map, CreativeSection.EXTRAS, "aura_converter_brass", 0, 4);
+        put(map, CreativeSection.EXTRAS, "aura_converter_brass", 0, 2);
+        put(map, CreativeSection.EXTRAS, "aura_converter_thaumium", 0, 4);
         put(map, CreativeSection.EXTRAS, "aura_converter_void", 0, 6);
         put(map, CreativeSection.EXTRAS, "forcecraft_repair", 2, 2);
         put(map, CreativeSection.EXTRAS, "projecte_emc", 4, 2);

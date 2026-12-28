@@ -39,10 +39,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
-    "thaumaturge:metallurgy@1"
+    "thaumaturgetechcompats:farmersdelight_alchemical_brass_knife",
+    "thaumaturge:base_artifice",
+    "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

@@ -43,11 +43,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
+    "thaumaturgetechcompats:ftbunearthed_magical_alchemical_brass",
     "thaumaturge:base_artifice",
-    "thaumaturge:metallurgy@1"
+    "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

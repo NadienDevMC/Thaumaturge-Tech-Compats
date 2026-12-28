@@ -9,6 +9,9 @@ import java.util.List;
 public final class EdibleCatalog {
     public static final String THAUMATURGE = "thaumaturge";
 
+    /** The original of the edible chest, the container of every Lost and Found recipe. */
+    public static final ResourceLocation CHEST = ResourceLocation.withDefaultNamespace("chest");
+
     private static final String MC = "minecraft";
     private static final List<EdibleEntry> ENTRIES = new ArrayList<>();
 
@@ -40,6 +43,9 @@ public final class EdibleCatalog {
         for (String gem : new String[]{"diamond", "emerald", "amethyst_shard", "lapis_lazuli", "quartz"}) {
             add(MC, gem, EdibleKind.GEM, 0);
         }
+
+        // The chest of the Lost and Found recipes. It gives only what its material gives (luck)
+        add(MC, CHEST.getPath(), EdibleKind.OTHER, 0);
 
         // Every vanilla door
         for (String wood : new String[]{"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"}) {

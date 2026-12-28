@@ -47,7 +47,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:flux_charger_alchemical_brass",
+    "thaumaturgetechcompats:flux_charger_thaumium",
     "thaumaturge:base_eldritch"
   ],
   "row": 4,

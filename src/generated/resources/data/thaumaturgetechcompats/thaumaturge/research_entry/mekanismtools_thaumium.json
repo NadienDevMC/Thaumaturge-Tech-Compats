@@ -43,11 +43,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
+    "thaumaturgetechcompats:mekanismtools_alchemical_brass",
     "thaumaturge:base_infusion",
     "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

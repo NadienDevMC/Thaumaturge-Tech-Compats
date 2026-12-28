@@ -8,6 +8,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -54,6 +55,22 @@ public final class EdibleModels {
                 return renderer;
             }
         }, copy));
+        // The chest of the catalog is drawn in code too, but it is not one of the generated copies
+        Item chest = BuiltInRegistries.ITEM.get(EdibleCatalog.CHEST);
+        Item chestCopy = BuiltInRegistries.ITEM.get(ThaumaturgeTechCompats.id("edible_" + EdibleCatalog.CHEST.getPath()));
+        if (chest != Items.AIR && chestCopy != Items.AIR) {
+            event.registerItem(new IClientItemExtensions() {
+                private BlockEntityWithoutLevelRenderer renderer;
+
+                @Override
+                public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (renderer == null) {
+                        renderer = new EdibleRenderer(chest);
+                    }
+                    return renderer;
+                }
+            }, chestCopy);
+        }
     }
 
     private static ModelResourceLocation inventory(Item item) {

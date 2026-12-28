@@ -26,6 +26,11 @@ public class EdibleAssets implements DataProvider {
             tasks.add(ContentJson.save(output, cache,
                     "assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/" + entry.id() + ".json", model(entry)));
         }
+        // Lost and Found: models of vanilla items until the textures of the mod are made
+        tasks.add(ContentJson.save(output, cache,
+                "assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/" + LostAndFound.SNACK_NAME + ".json", parent("minecraft:item/pumpkin_pie")));
+        tasks.add(ContentJson.save(output, cache,
+                "assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/" + LostAndFound.MEAL_NAME + ".json", parent("minecraft:item/suspicious_stew")));
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
@@ -35,8 +40,12 @@ public class EdibleAssets implements DataProvider {
     }
 
     static JsonObject model(EdibleEntry entry) {
+        return parent(entry.original().getNamespace() + ":item/" + entry.original().getPath());
+    }
+
+    private static JsonObject parent(String model) {
         JsonObject json = new JsonObject();
-        json.addProperty("parent", entry.original().getNamespace() + ":item/" + entry.original().getPath());
+        json.addProperty("parent", model);
         return json;
     }
 }

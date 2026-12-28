@@ -224,9 +224,9 @@ public class FieldContent implements DataProvider {
 
     private static JsonObject shieldResearch(FluxTier tier) {
         List<String> parents = switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case ALCHEMICAL_BRASS -> List.of(MOD + ":" + shieldEntry(FluxTier.THAUMIUM), "thaumaturge:infusion", "thaumaturge:metallurgy@1");
-            case VOID_METAL -> List.of(MOD + ":" + shieldEntry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:infusion", "thaumaturge:base_eldritch");
+            case ALCHEMICAL_BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:infusion", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + shieldEntry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> List.of(MOD + ":" + shieldEntry(FluxTier.THAUMIUM), "thaumaturge:infusion", "thaumaturge:base_eldritch");
         };
         JsonArray notes = switch (tier) {
             case THAUMIUM -> ContentJson.aspects("thaumaturge:praemunio", 6, "thaumaturge:potentia", 5, "thaumaturge:machina", 4);
@@ -238,9 +238,9 @@ public class FieldContent implements DataProvider {
 
     private static JsonObject terraformerResearch(FluxTier tier) {
         List<String> parents = switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case ALCHEMICAL_BRASS -> List.of(MOD + ":" + terraformerEntry(FluxTier.THAUMIUM), "thaumaturge:infusion", "thaumaturge:metallurgy@1");
-            case VOID_METAL -> List.of(MOD + ":" + terraformerEntry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:infusion", "thaumaturge:base_eldritch");
+            case ALCHEMICAL_BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:infusion", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + terraformerEntry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> List.of(MOD + ":" + terraformerEntry(FluxTier.THAUMIUM), "thaumaturge:infusion", "thaumaturge:base_eldritch");
         };
         JsonArray notes = switch (tier) {
             case THAUMIUM -> ContentJson.aspects("thaumaturge:permutatio", 6, "thaumaturge:terra", 5, "thaumaturge:potentia", 4);

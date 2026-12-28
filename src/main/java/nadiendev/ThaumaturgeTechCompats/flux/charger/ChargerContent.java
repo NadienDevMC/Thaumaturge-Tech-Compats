@@ -142,9 +142,9 @@ public class ChargerContent implements DataProvider {
 
     private static JsonObject entry(FluxTier tier) {
         List<String> parents = switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:recharge_pedestal", "thaumaturge:metallurgy@2");
-            case ALCHEMICAL_BRASS -> List.of(MOD + ":" + research(FluxTier.THAUMIUM), "thaumaturge:base_infusion", "thaumaturge:metallurgy@1");
-            case VOID_METAL -> List.of(MOD + ":" + research(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:base_eldritch");
+            case ALCHEMICAL_BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_infusion", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + research(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:recharge_pedestal", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> List.of(MOD + ":" + research(FluxTier.THAUMIUM), "thaumaturge:base_eldritch");
         };
         String knowledge = tier == FluxTier.VOID_METAL ? "thaumaturge:eldritch" : "thaumaturge:artifice";
         JsonArray notes = switch (tier) {

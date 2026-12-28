@@ -25,6 +25,10 @@ public final class EdibleIntegration {
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ThaumaturgeTechCompats.MOD_ID);
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<EdibleAnyRecipe>> ANY_RECIPE =
             SERIALIZERS.register("edible_any", () -> new SimpleCraftingRecipeSerializer<>(EdibleAnyRecipe::new));
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<LostAndFoundRecipe>> SNACK_RECIPE =
+            SERIALIZERS.register(LostAndFound.SNACK_NAME, () -> new SimpleCraftingRecipeSerializer<LostAndFoundRecipe>(category -> new LostAndFoundRecipe(category, false)));
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<LostAndFoundRecipe>> MEAL_RECIPE =
+            SERIALIZERS.register(LostAndFound.MEAL_NAME, () -> new SimpleCraftingRecipeSerializer<LostAndFoundRecipe>(category -> new LostAndFoundRecipe(category, true)));
 
     private static boolean registered;
 
@@ -37,6 +41,7 @@ public final class EdibleIntegration {
         }
         container.registerConfig(ModConfig.Type.COMMON, EdibleConfig.SPEC, nadiendev.ThaumaturgeTechCompats.config.ConfigFiles.path(EdibleConfig.FILE_NAME));
         EdibleItems.register(modBus);
+        LostAndFound.register(modBus);
         SERIALIZERS.register(modBus);
         modBus.addListener(EventPriority.LOWEST, RegisterEvent.class, EdibleEverything::register);
         registered = true;
@@ -48,6 +53,9 @@ public final class EdibleIntegration {
         }
         EdibleEverything.copies().values().forEach(output::accept);
         for (Item item : EdibleItems.items()) {
+            output.accept(item);
+        }
+        for (Item item : LostAndFound.items()) {
             output.accept(item);
         }
     }

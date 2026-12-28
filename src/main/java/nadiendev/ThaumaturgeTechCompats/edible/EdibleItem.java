@@ -51,9 +51,18 @@ public class EdibleItem extends Item {
         return cached;
     }
 
-    /** Food value and effects with their seconds, since vanilla food tooltips show neither. */
+    /** The item this one copies. */
+    public EdibleEntry entry() {
+        return entry;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        appendFood(stack, tooltip);
+    }
+
+    /** Food value and effects with their seconds, since vanilla food tooltips show neither. Shared with the Lost and Found items. */
+    static void appendFood(ItemStack stack, List<Component> tooltip) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food == null) {
             return;

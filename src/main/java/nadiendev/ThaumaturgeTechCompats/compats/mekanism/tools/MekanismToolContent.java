@@ -129,9 +129,9 @@ public class MekanismToolContent implements DataProvider {
 
     private static List<String> parents(MekanismToolTier tier) {
         return switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_infusion", "thaumaturge:metallurgy@2");
-            case BRASS -> List.of(MOD + ":" + entryName(MekanismToolTier.THAUMIUM), "thaumaturge:metallurgy@1");
-            case VOID -> List.of(MOD + ":" + entryName(MekanismToolTier.BRASS), "thaumaturge:infusion_eldritch");
+            case BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + entryName(MekanismToolTier.BRASS), "thaumaturge:base_infusion", "thaumaturge:metallurgy@2");
+            case VOID -> List.of(MOD + ":" + entryName(MekanismToolTier.THAUMIUM), "thaumaturge:infusion_eldritch");
         };
     }
 

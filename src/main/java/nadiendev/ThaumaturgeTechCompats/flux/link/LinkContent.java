@@ -217,7 +217,8 @@ public class LinkContent implements DataProvider {
     }
 
     private static JsonObject linkEntry() {
-        return entry(LINK_ENTRY, List.of(id(EXTRACTOR_ENTRY)), COLUMN, 2,
+        // Book order is Alchemical Brass -> Thaumium -> Void Metal: the brass link comes right after the extractor
+        return entry(LINK_ENTRY, List.of(id(BRASS_ENTRY)), COLUMN, 4,
                 id(LinkRegistry.linkName(FluxTier.THAUMIUM)), "thaumaturge:artifice", 2, 1,
                 List.of(id(linkRecipePath(FluxTier.THAUMIUM)), id(LINKER_RECIPE)),
                 ContentJson.aspects("thaumaturge:permutatio", 6, "thaumaturge:motus", 5, "thaumaturge:vinculum", 4),
@@ -225,7 +226,7 @@ public class LinkContent implements DataProvider {
     }
 
     private static JsonObject brassEntry() {
-        return entry(BRASS_ENTRY, List.of(id(LINK_ENTRY)), BRANCH_COLUMN, 3,
+        return entry(BRASS_ENTRY, List.of(id(EXTRACTOR_ENTRY)), COLUMN, 2,
                 id(LinkRegistry.linkName(FluxTier.ALCHEMICAL_BRASS)), "thaumaturge:artifice", 2, 1,
                 List.of(id(linkRecipePath(FluxTier.ALCHEMICAL_BRASS))),
                 ContentJson.aspects("thaumaturge:permutatio", 6, "thaumaturge:potentia", 5, "thaumaturge:metallum", 4),
@@ -233,7 +234,7 @@ public class LinkContent implements DataProvider {
     }
 
     private static JsonObject voidEntry() {
-        return entry(VOID_ENTRY, List.of(id(BRASS_ENTRY)), BRANCH_COLUMN, 5,
+        return entry(VOID_ENTRY, List.of(id(LINK_ENTRY)), COLUMN, 6,
                 id(LinkRegistry.linkName(FluxTier.VOID_METAL)), "thaumaturge:eldritch", 3, 2,
                 List.of(id(linkRecipePath(FluxTier.VOID_METAL))),
                 ContentJson.aspects("thaumaturge:permutatio", 8, "thaumaturge:vacuos", 6, "thaumaturge:alienis", 4),

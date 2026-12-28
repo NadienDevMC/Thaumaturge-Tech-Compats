@@ -35,11 +35,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
+    "thaumaturgetechcompats:flux_charger_alchemical_brass",
     "thaumaturge:recharge_pedestal",
     "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

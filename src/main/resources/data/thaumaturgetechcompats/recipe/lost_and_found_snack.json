@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgetechcompats:feature_enabled",
+      "feature": "edible_items"
+    }
+  ],
+  "type": "thaumaturgetechcompats:lost_and_found_snack",
+  "category": "misc"
+}

@@ -39,11 +39,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:aura_converter_thaumium",
+    "thaumaturgetechcompats:tech",
     "thaumaturge:base_artifice",
     "thaumaturge:metallurgy@1"
   ],
-  "row": 4,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

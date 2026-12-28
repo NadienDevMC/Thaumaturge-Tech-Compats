@@ -28,7 +28,9 @@ public abstract class InfusionCategoryMixin {
 
     @Inject(method = DRAW, at = @At("HEAD"), require = 0)
     private void thaumaturgetechcompats$beginDraw(RecipeHolder<?> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY, CallbackInfo ci) {
-        InfusionInstabilityDisplay.begin((IInfusionRecipe) holder.value());
+        if (holder.value() instanceof IInfusionRecipe recipe) {
+            InfusionInstabilityDisplay.begin(recipe);
+        }
     }
 
     @Inject(method = DRAW, at = @At("RETURN"), require = 0)
@@ -46,7 +48,9 @@ public abstract class InfusionCategoryMixin {
 
     @Inject(method = TOOLTIP, at = @At("RETURN"), require = 0)
     private void thaumaturgetechcompats$instabilityTooltip(ITooltipBuilder builder, RecipeHolder<?> holder, IRecipeSlotsView slots, double mouseX, double mouseY, CallbackInfo ci) {
-        IInfusionRecipe recipe = (IInfusionRecipe) holder.value();
+        if (!(holder.value() instanceof IInfusionRecipe recipe)) {
+            return;
+        }
         List<Component> lines = InfusionInstabilityDisplay.tooltip(recipe);
         if (lines.isEmpty()) {
             return;
