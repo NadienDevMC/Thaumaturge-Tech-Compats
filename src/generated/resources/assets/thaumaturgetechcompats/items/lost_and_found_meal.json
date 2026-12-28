@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/suspicious_stew"
+    "model": "thaumaturgetechcompats:item/lost_and_found_meal"
   }
 }

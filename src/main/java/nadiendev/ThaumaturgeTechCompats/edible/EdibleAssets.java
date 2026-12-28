@@ -31,11 +31,13 @@ public class EdibleAssets implements DataProvider {
             tasks.add(RecipeSaver.save(cache, definition(entry),
                     output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + entry.id() + ".json")));
         }
-        // Lost and Found: definitions of vanilla models until the textures of the mod are made
-        tasks.add(RecipeSaver.save(cache, simple("minecraft:item/pumpkin_pie"),
-                output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + LostAndFound.SNACK_NAME + ".json")));
-        tasks.add(RecipeSaver.save(cache, simple("minecraft:item/suspicious_stew"),
-                output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + LostAndFound.MEAL_NAME + ".json")));
+        // Lost and Found: flat items with their own textures (a definition and a generated model each)
+        for (String name : new String[]{LostAndFound.SNACK_NAME, LostAndFound.MEAL_NAME}) {
+            tasks.add(RecipeSaver.save(cache, simple(ThaumaturgeTechCompats.MOD_ID + ":item/" + name),
+                    output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + name + ".json")));
+            tasks.add(RecipeSaver.save(cache, generated(name),
+                    output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/models/item/" + name + ".json")));
+        }
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
@@ -48,6 +50,15 @@ public class EdibleAssets implements DataProvider {
         JsonObject json = new JsonObject();
         json.addProperty("type", "minecraft:model");
         json.addProperty("model", model);
+        return json;
+    }
+
+    private static JsonObject generated(String texture) {
+        JsonObject json = new JsonObject();
+        json.addProperty("parent", "minecraft:item/generated");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", ThaumaturgeTechCompats.MOD_ID + ":item/" + texture);
+        json.add("textures", textures);
         return json;
     }
 

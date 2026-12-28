@@ -92,6 +92,7 @@ public class ThaumaturgeTechCompats {
         PearlIntegration.register(modBus);
         CrucifixIntegration.register(modBus);
         EssencesIntegration.register(modBus);
+        nadiendev.ThaumaturgeTechCompats.pack16x.Textures16xIntegration.register(modBus);
         EmcIntegration.register(modBus);
         BotaniaIntegration.register(modBus);
         InfusionIntegration.register(modBus);
