@@ -1,5 +1,11 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.13-1.21.1] 28/12/2026 01:53
+
+### Additions
+- Lost and Found Snack and Lost and Found Meal have their own textures.
+- New optional built-in resource pack **Thaumaturge Tech Compats 16x textures** with the 16x version of those textures. Turn it on in the resource packs screen.
+
 ## 🚀 [1.0.12-1.21.1] 27/12/2026 23:24
 
 ### Additions
