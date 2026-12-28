@@ -1,4 +1,7 @@
 # Thaumaturge Tech Compats
+[![](https://jitpack.io/v/NadienDevMC/Thaumaturge-Tech-Compats.svg)](https://jitpack.io/#NadienDevMC/Thaumaturge-Tech-Compats)
+[![Botania Revived](http://cf.way2muchnoise.eu/full_1801758.svg)](https://www.curseforge.com/minecraft/mc-mods/thaumaturge-tech-compats)
+[![](http://cf.way2muchnoise.eu/versions/1801758.svg)](https://www.curseforge.com/minecraft/mc-mods/bthaumaturge-tech-compats)
 
 **Thaumaturge** is the magic. Everything else is the machine. This mod ties them together: it brings Avaritia progression into the Thaumonomicon, powers the machines of other mods with nodes, jars and flux rifts, and adds three metal tiers that every compat follows:
 
