@@ -1,4 +1,7 @@
 # Thaumaturge Tech Compats
+[![](https://jitpack.io/v/NadienDevMC/Thaumaturge-Tech-Compats.svg)](https://jitpack.io/#NadienDevMC/Thaumaturge-Tech-Compats)
+[![Botania Revived](http://cf.way2muchnoise.eu/full_1801758.svg)](https://www.curseforge.com/minecraft/mc-mods/thaumaturge-tech-compats)
+[![](http://cf.way2muchnoise.eu/versions/1801758.svg)](https://www.curseforge.com/minecraft/mc-mods/bthaumaturge-tech-compats)
 
 Avaritia content for **Thaumaturge**, ported from the Thaumcraft compat of the original Avaritia, with optional **Re:Avaritia** integration.
 
