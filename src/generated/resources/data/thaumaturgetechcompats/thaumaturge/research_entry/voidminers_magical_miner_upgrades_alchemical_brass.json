@@ -59,10 +59,9 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:voidminers_magical_miner_alchemical_brass",
-    "thaumaturgetechcompats:voidminers_magical_miner_upgrades_thaumium"
+    "thaumaturgetechcompats:voidminers_magical_miner_alchemical_brass"
   ],
-  "row": 2,
+  "row": 0,
   "stages": [
     {
       "required_knowledge": [

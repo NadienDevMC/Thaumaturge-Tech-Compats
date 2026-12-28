@@ -295,9 +295,9 @@ public class FarmersDelightTaintedContent implements DataProvider {
 
     private static List<String> knifeParents(FarmersDelightKnife knife) {
         return switch (knife) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:metallurgy@1");
-            case ALCHEMICAL_BRASS -> List.of(MOD + ":" + FarmersDelightKnife.THAUMIUM.entryName(), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case VOID_METAL -> List.of(MOD + ":" + FarmersDelightKnife.ALCHEMICAL_BRASS.entryName(), "thaumaturge:base_artifice", "thaumaturge:base_eldritch", "thaumaturge:bottle_taint");
+            case ALCHEMICAL_BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + FarmersDelightKnife.ALCHEMICAL_BRASS.entryName(), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> List.of(MOD + ":" + FarmersDelightKnife.THAUMIUM.entryName(), "thaumaturge:base_artifice", "thaumaturge:base_eldritch", "thaumaturge:bottle_taint");
         };
     }
 

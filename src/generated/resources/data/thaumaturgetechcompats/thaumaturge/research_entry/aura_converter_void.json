@@ -47,7 +47,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:aura_converter_brass",
+    "thaumaturgetechcompats:aura_converter_thaumium",
     "thaumaturge:base_artifice",
     "thaumaturge:base_eldritch"
   ],

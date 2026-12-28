@@ -35,11 +35,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:field_shield_thaumium",
+    "thaumaturgetechcompats:tech",
     "thaumaturge:infusion",
     "thaumaturge:metallurgy@1"
   ],
-  "row": 2,
+  "row": 0,
   "stages": [
     {
       "required_knowledge": [

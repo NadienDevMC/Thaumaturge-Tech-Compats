@@ -35,11 +35,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
+    "thaumaturgetechcompats:aura_converter_brass",
     "thaumaturge:vis_generator",
     "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

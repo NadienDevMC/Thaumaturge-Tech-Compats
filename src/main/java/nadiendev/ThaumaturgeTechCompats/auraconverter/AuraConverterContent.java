@@ -74,9 +74,9 @@ public class AuraConverterContent implements DataProvider {
 
     private static JsonObject entry(AuraConverterTier tier) {
         List<String> parents = switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:vis_generator", "thaumaturge:metallurgy@2");
-            case BRASS -> List.of(MOD + ":" + research(AuraConverterTier.THAUMIUM), "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
-            case VOID -> List.of(MOD + ":" + research(AuraConverterTier.BRASS), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
+            case BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + research(AuraConverterTier.BRASS), "thaumaturge:vis_generator", "thaumaturge:metallurgy@2");
+            case VOID -> List.of(MOD + ":" + research(AuraConverterTier.THAUMIUM), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
         };
         String knowledge = tier == AuraConverterTier.VOID ? "thaumaturge:eldritch" : "thaumaturge:artifice";
         int theory = tier == AuraConverterTier.THAUMIUM ? 1 : 2;

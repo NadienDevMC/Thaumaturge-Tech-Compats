@@ -24,9 +24,18 @@ public class EdibleAssets implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> tasks = new ArrayList<>();
         for (EdibleEntry entry : EdibleCatalog.entries()) {
+            if (entry.sharesModel()) {
+                // No definition of its own: the item points at the one of the original (ITEM_MODEL component)
+                continue;
+            }
             tasks.add(RecipeSaver.save(cache, definition(entry),
                     output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + entry.id() + ".json")));
         }
+        // Lost and Found: definitions of vanilla models until the textures of the mod are made
+        tasks.add(RecipeSaver.save(cache, simple("minecraft:item/pumpkin_pie"),
+                output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + LostAndFound.SNACK_NAME + ".json")));
+        tasks.add(RecipeSaver.save(cache, simple("minecraft:item/suspicious_stew"),
+                output.getOutputFolder().resolve("assets/" + ThaumaturgeTechCompats.MOD_ID + "/items/" + LostAndFound.MEAL_NAME + ".json")));
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
@@ -39,6 +48,12 @@ public class EdibleAssets implements DataProvider {
         JsonObject json = new JsonObject();
         json.addProperty("type", "minecraft:model");
         json.addProperty("model", model);
+        return json;
+    }
+
+    private static JsonObject simple(String model) {
+        JsonObject json = new JsonObject();
+        json.add("model", model(model));
         return json;
     }
 

@@ -18,6 +18,11 @@ public record EdibleEntry(Identifier original, EdibleKind kind, int tier) {
         return original.getPath().endsWith("_spear");
     }
 
+    /** The chest is drawn by code in vanilla: its copy points at the item definition of the original instead of having its own. */
+    public boolean sharesModel() {
+        return original.equals(EdibleCatalog.CHEST);
+    }
+
     /** Vanilla and the Thaumaturge hard dependency always exist; other mods need a loaded check. */
     public boolean alwaysLoaded() {
         return original.getNamespace().equals("minecraft") || original.getNamespace().equals(EdibleCatalog.THAUMATURGE);

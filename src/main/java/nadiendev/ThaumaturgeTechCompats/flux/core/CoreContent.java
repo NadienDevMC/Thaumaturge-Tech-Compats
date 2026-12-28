@@ -212,9 +212,9 @@ public class CoreContent implements DataProvider {
 
     private static JsonArray parents(FluxTier tier) {
         return switch (tier) {
-            case THAUMIUM -> ContentJson.strings(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case ALCHEMICAL_BRASS -> ContentJson.strings(MOD + ":" + entry(FluxTier.THAUMIUM), "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
-            case VOID_METAL -> ContentJson.strings(MOD + ":" + entry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
+            case ALCHEMICAL_BRASS -> ContentJson.strings(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> ContentJson.strings(MOD + ":" + entry(FluxTier.ALCHEMICAL_BRASS), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID_METAL -> ContentJson.strings(MOD + ":" + entry(FluxTier.THAUMIUM), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
         };
     }
 

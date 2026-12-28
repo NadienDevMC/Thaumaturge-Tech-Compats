@@ -35,9 +35,9 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:flux_rift_extractor"
+    "thaumaturgetechcompats:flux_transmission_link_alchemical_brass"
   ],
-  "row": 2,
+  "row": 4,
   "stages": [
     {
       "required_knowledge": [

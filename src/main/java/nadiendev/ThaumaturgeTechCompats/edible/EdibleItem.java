@@ -58,10 +58,19 @@ public class EdibleItem extends Item {
         return Component.translatable(NAME_KEY, prototype != null ? prototype.getHoverName() : fallback);
     }
 
-    /** Food value and effects with their seconds, since vanilla food tooltips show neither. */
+    /** The item this one copies. */
+    public EdibleEntry entry() {
+        return entry;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {
+        appendFood(stack, tooltip);
+    }
+
+    /** Food value and effects with their seconds, since vanilla food tooltips show neither. Shared with the Lost and Found items. */
+    static void appendFood(ItemStack stack, Consumer<Component> tooltip) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food == null) {
             return;

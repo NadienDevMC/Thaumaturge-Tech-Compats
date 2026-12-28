@@ -43,7 +43,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:field_terraformer_alchemical_brass",
+    "thaumaturgetechcompats:field_terraformer_thaumium",
     "thaumaturge:infusion",
     "thaumaturge:base_eldritch"
   ],

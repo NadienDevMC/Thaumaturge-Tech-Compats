@@ -179,24 +179,24 @@ public class ResearchTabs implements DataProvider {
         at(Tab.ORITECH, 4, 0, "oritech_unholy_intelligence");
 
         // ids of MekanismToolContent.entryName (mekanismtools_<tier>), the same as in 1.21.1
-        at(Tab.MEKANISM, 0, 0, "mekanismtools_thaumium");
-        at(Tab.MEKANISM, 0, 2, "mekanismtools_alchemical_brass");
+        at(Tab.MEKANISM, 0, 0, "mekanismtools_alchemical_brass");
+        at(Tab.MEKANISM, 0, 2, "mekanismtools_thaumium");
         at(Tab.MEKANISM, 0, 4, "mekanismtools_void");
 
         at(Tab.BOTANIA, 0, 0, "botania_spreaders");
         at(Tab.BOTANIA, 2, 0, "botania_wand");
 
-        at(Tab.VOID, 0, 0, "voidminers_magical_miner_thaumium");
-        at(Tab.VOID, 0, 2, "voidminers_magical_miner_alchemical_brass");
+        at(Tab.VOID, 0, 0, "voidminers_magical_miner_alchemical_brass");
+        at(Tab.VOID, 0, 2, "voidminers_magical_miner_thaumium");
         at(Tab.VOID, 0, 4, "voidminers_magical_miner_void_metal");
-        at(Tab.VOID, 2, 0, "voidminers_magical_miner_upgrades_thaumium");
-        at(Tab.VOID, 2, 2, "voidminers_magical_miner_upgrades_alchemical_brass");
+        at(Tab.VOID, 2, 0, "voidminers_magical_miner_upgrades_alchemical_brass");
+        at(Tab.VOID, 2, 2, "voidminers_magical_miner_upgrades_thaumium");
         at(Tab.VOID, 2, 4, "voidminers_magical_miner_upgrades_void_metal");
-        at(Tab.VOID, 4, 0, "voidminers_magical_solar_thaumium");
-        at(Tab.VOID, 4, 2, "voidminers_magical_solar_alchemical_brass");
+        at(Tab.VOID, 4, 0, "voidminers_magical_solar_alchemical_brass");
+        at(Tab.VOID, 4, 2, "voidminers_magical_solar_thaumium");
         at(Tab.VOID, 4, 4, "voidminers_magical_solar_void_metal");
-        at(Tab.VOID, 6, 0, "voidminers_magical_solar_upgrades_thaumium");
-        at(Tab.VOID, 6, 2, "voidminers_magical_solar_upgrades_alchemical_brass");
+        at(Tab.VOID, 6, 0, "voidminers_magical_solar_upgrades_alchemical_brass");
+        at(Tab.VOID, 6, 2, "voidminers_magical_solar_upgrades_thaumium");
         at(Tab.VOID, 6, 4, "voidminers_magical_solar_upgrades_void_metal");
 
         at(Tab.NODES, 0, 0, "node_power_flux_jar");
@@ -204,21 +204,21 @@ public class ResearchTabs implements DataProvider {
         at(Tab.NODES, 2, 0, "node_power_flux_jars_avaritia");
 
         at(Tab.FLUX_NETWORK, 0, 0, "flux_rift_extractor");
-        at(Tab.FLUX_NETWORK, 0, 2, "flux_transmission_link");
-        at(Tab.FLUX_NETWORK, 0, 4, "flux_transmission_link_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 0, 2, "flux_transmission_link_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 0, 4, "flux_transmission_link");
         at(Tab.FLUX_NETWORK, 0, 6, "flux_transmission_link_void_metal");
-        at(Tab.FLUX_NETWORK, 2, 0, "flux_storage_core_thaumium");
-        at(Tab.FLUX_NETWORK, 2, 2, "flux_storage_core_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 2, 0, "flux_storage_core_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 2, 2, "flux_storage_core_thaumium");
         at(Tab.FLUX_NETWORK, 2, 4, "flux_storage_core_void_metal");
-        at(Tab.FLUX_NETWORK, 4, 0, "flux_charger_thaumium");
-        at(Tab.FLUX_NETWORK, 4, 2, "flux_charger_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 4, 0, "flux_charger_alchemical_brass");
+        at(Tab.FLUX_NETWORK, 4, 2, "flux_charger_thaumium");
         at(Tab.FLUX_NETWORK, 4, 4, "flux_charger_void_metal");
 
-        at(Tab.FLUX_GEAR, 0, 0, "field_shield_thaumium");
-        at(Tab.FLUX_GEAR, 0, 2, "field_shield_alchemical_brass");
+        at(Tab.FLUX_GEAR, 0, 0, "field_shield_alchemical_brass");
+        at(Tab.FLUX_GEAR, 0, 2, "field_shield_thaumium");
         at(Tab.FLUX_GEAR, 0, 4, "field_shield_void_metal");
-        at(Tab.FLUX_GEAR, 2, 0, "field_terraformer_thaumium");
-        at(Tab.FLUX_GEAR, 2, 2, "field_terraformer_alchemical_brass");
+        at(Tab.FLUX_GEAR, 2, 0, "field_terraformer_alchemical_brass");
+        at(Tab.FLUX_GEAR, 2, 2, "field_terraformer_thaumium");
         at(Tab.FLUX_GEAR, 2, 4, "field_terraformer_void_metal");
         at(Tab.FLUX_GEAR, 4, 0, "field_flight_thruster");
         at(Tab.FLUX_GEAR, 6, 0, "flux_portable_void_siphon");
@@ -227,8 +227,8 @@ public class ResearchTabs implements DataProvider {
         at(Tab.FOOD_TAINTED, 0, 0, "tainted_food");
 
         at(Tab.FOOD_FARMERS, 0, 0, "tainted_farmersdelight_food");
-        at(Tab.FOOD_FARMERS, 2, 0, "farmersdelight_thaumium_knife");
-        at(Tab.FOOD_FARMERS, 2, 2, "farmersdelight_alchemical_brass_knife");
+        at(Tab.FOOD_FARMERS, 2, 0, "farmersdelight_alchemical_brass_knife");
+        at(Tab.FOOD_FARMERS, 2, 2, "farmersdelight_thaumium_knife");
         at(Tab.FOOD_FARMERS, 2, 4, "farmersdelight_void_metal_knife");
         at(Tab.FOOD_FARMERS, 2, 6, "farmersdelight_flux_knife");
 
@@ -246,8 +246,8 @@ public class ResearchTabs implements DataProvider {
         at(Tab.EXTRA_METALS, 0, 0, "extra_metals");
 
         at(Tab.EXTRAS, 0, 0, TechCategory.HEADER);
-        at(Tab.EXTRAS, 2, 0, "aura_converter_thaumium");
-        at(Tab.EXTRAS, 2, 2, "aura_converter_brass");
+        at(Tab.EXTRAS, 2, 0, "aura_converter_brass");
+        at(Tab.EXTRAS, 2, 2, "aura_converter_thaumium");
         at(Tab.EXTRAS, 2, 4, "aura_converter_void");
         at(Tab.EXTRAS, 4, 0, "forcecraft_repair");
         at(Tab.EXTRAS, 6, 0, "projecte_emc");

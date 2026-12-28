@@ -27,6 +27,8 @@ public final class EdibleIntegration {
 
     static {
         SERIALIZERS.register("edible_any", () -> EdibleAnyRecipe.SERIALIZER);
+        SERIALIZERS.register(LostAndFound.SNACK_NAME, () -> LostAndFoundRecipe.SNACK_SERIALIZER);
+        SERIALIZERS.register(LostAndFound.MEAL_NAME, () -> LostAndFoundRecipe.MEAL_SERIALIZER);
     }
 
     private static boolean registered;
@@ -40,6 +42,7 @@ public final class EdibleIntegration {
         }
         ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.STARTUP, EdibleConfig.SPEC, ConfigFiles.path(EdibleConfig.FILE_NAME));
         EdibleItems.register(modBus);
+        LostAndFound.register(modBus);
         SERIALIZERS.register(modBus);
         modBus.addListener(EventPriority.LOWEST, RegisterEvent.class, EdibleEverything::register);
         modBus.addListener(EdibleEverything::modifyComponents);
@@ -53,6 +56,9 @@ public final class EdibleIntegration {
         }
         EdibleEverything.visibleCopies().forEach(output::accept);
         for (Item item : EdibleItems.items()) {
+            output.accept(item);
+        }
+        for (Item item : LostAndFound.items()) {
             output.accept(item);
         }
     }

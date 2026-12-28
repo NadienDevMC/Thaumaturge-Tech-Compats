@@ -106,6 +106,7 @@ public record EdibleMeal(int nutrition, float saturation, List<MobEffectInstance
         STONE("stone cobblestone deepslate andesite diorite granite tuff brick bricks sandstone terracotta concrete",
                 1, 2F, gives(MobEffects.RESISTANCE, 1, 10)),
         EARTH("dirt grass mud sand gravel clay", 1, 1F, gives(MobEffects.HASTE, 1, 10)),
+        STORAGE("chest", 3, 6F, gives(MobEffects.LUCK, 1, 30)),
         PLANT("sapling leaves flower seeds vine moss azalea tulip mushroom", 1, 2F,
                 gives(MobEffects.REGENERATION, 1, 5)),
         WOOD("wood wooden log planks oak spruce birch jungle acacia mangrove cherry bamboo crimson warped "

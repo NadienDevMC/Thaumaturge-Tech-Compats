@@ -1,6 +1,7 @@
 package nadiendev.ThaumaturgeTechCompats.edible;
 
 import nadiendev.ThaumaturgeTechCompats.ThaumaturgeTechCompats;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -28,9 +29,14 @@ public final class EdibleItems {
                 continue;
             }
             EdibleMeal meal = EdibleMeal.of(entry.original().toString()).with(entry.kind().effects(entry.tier()));
-            REGISTERED.add(ITEMS.registerItem(entry.id(), properties -> new EdibleItem(entry, properties
-                    .stacksTo(entry.kind().stackSize())
-                    .food(food(meal), consumable(meal.effects())))));
+            REGISTERED.add(ITEMS.registerItem(entry.id(), properties -> {
+                properties.stacksTo(entry.kind().stackSize()).food(food(meal), consumable(meal.effects()));
+                if (entry.sharesModel()) {
+                    // Drawn by code in vanilla (the chest): the copy uses the item definition of the original
+                    properties.component(DataComponents.ITEM_MODEL, entry.original());
+                }
+                return new EdibleItem(entry, properties);
+            }));
         }
         ITEMS.register(modBus);
     }

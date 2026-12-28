@@ -45,11 +45,10 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:farmersdelight_thaumium_knife",
-    "thaumaturge:base_artifice",
-    "thaumaturge:metallurgy@2"
+    "thaumaturgetechcompats:tech",
+    "thaumaturge:metallurgy@1"
   ],
-  "row": 2,
+  "row": 0,
   "stages": [
     {
       "required_knowledge": [

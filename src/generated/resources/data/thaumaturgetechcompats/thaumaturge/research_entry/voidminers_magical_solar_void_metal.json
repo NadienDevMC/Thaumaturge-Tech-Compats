@@ -55,7 +55,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:voidminers_magical_solar_alchemical_brass",
+    "thaumaturgetechcompats:voidminers_magical_solar_thaumium",
     "thaumaturge:base_artifice",
     "thaumaturge:base_eldritch"
   ],

@@ -39,11 +39,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:flux_storage_core_thaumium",
+    "thaumaturgetechcompats:tech",
     "thaumaturge:base_artifice",
     "thaumaturge:metallurgy@1"
   ],
-  "row": 2,
+  "row": 0,
   "stages": [
     {
       "required_knowledge": [

@@ -1,5 +1,17 @@
 # ⚡ Thaumaturge Tech Compats — Changelog
 
+## 🚀 [1.0.12-26.1.2] 27/12/2026 23:24
+
+### Additions
+- New recipe **Lost and Found**: three edible items and an edible chest make a Lost and Found Snack, like suspicious stew but made of lost-and-found items. Adding a bowl makes a Lost and Found Meal, a proper meal with more food and longer effects that gives the bowl back.
+- New edible chest (chest + sugar), the container of the recipe. Both recipes follow the `edible_items` toggle.
+
+### Fixes
+- Fixed a `ClassCastException` when joining a world with Gadomancy Awakened: its disguise recipe uses the `thaumaturge:infusion` recipe type without being an infusion recipe, and the infusion tooltips and the JEI infusion pages cast every recipe of that type. Recipes that are not infusion recipes are now skipped, which also stops JEI from freezing when the first inventory is opened.
+
+### Changes
+- The Thaumonomicon now follows the original order Brass → Thaumium → Void Metal in the pages of the Aura Converter, Mekanism tools, FTB Unearthed magical unearthers, Void Miners, Flux Network and Flux Gear, and the Farmer's Delight knives. Brass is researched first, then Thaumium, then Void Metal, and each tier hangs from the previous one.
+
 ## 🚀 [1.0.11-26.1.2] 15/12/2026 12:00
 
 ### Changes

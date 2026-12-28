@@ -35,11 +35,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
+    "thaumaturgetechcompats:flux_storage_core_alchemical_brass",
     "thaumaturge:base_artifice",
     "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

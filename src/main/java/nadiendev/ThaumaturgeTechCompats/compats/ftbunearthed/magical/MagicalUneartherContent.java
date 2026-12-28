@@ -113,9 +113,9 @@ public class MagicalUneartherContent implements DataProvider {
 
     private static List<String> parents(MagicalUneartherTier tier) {
         return switch (tier) {
-            case THAUMIUM -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
-            case BRASS -> List.of(MOD + ":" + MagicalUneartherTier.THAUMIUM.entryName(), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
-            case VOID -> List.of(MOD + ":" + MagicalUneartherTier.BRASS.entryName(), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
+            case BRASS -> List.of(TechCategory.HEADER_ID, "thaumaturge:base_artifice", "thaumaturge:metallurgy@1");
+            case THAUMIUM -> List.of(MOD + ":" + MagicalUneartherTier.BRASS.entryName(), "thaumaturge:base_artifice", "thaumaturge:metallurgy@2");
+            case VOID -> List.of(MOD + ":" + MagicalUneartherTier.THAUMIUM.entryName(), "thaumaturge:base_artifice", "thaumaturge:base_eldritch");
         };
     }
 

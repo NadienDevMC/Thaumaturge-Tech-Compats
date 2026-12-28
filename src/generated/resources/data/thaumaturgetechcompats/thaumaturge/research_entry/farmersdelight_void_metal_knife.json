@@ -50,7 +50,7 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:farmersdelight_alchemical_brass_knife",
+    "thaumaturgetechcompats:farmersdelight_thaumium_knife",
     "thaumaturge:base_artifice",
     "thaumaturge:base_eldritch",
     "thaumaturge:bottle_taint"

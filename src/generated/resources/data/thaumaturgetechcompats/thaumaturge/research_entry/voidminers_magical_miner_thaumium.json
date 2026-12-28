@@ -47,12 +47,11 @@
     }
   ],
   "parents": [
-    "thaumaturgetechcompats:tech",
-    "thaumaturgetechcompats:node_power_flux_jar",
+    "thaumaturgetechcompats:voidminers_magical_miner_alchemical_brass",
     "thaumaturge:base_artifice",
-    "thaumaturge:metallurgy@1"
+    "thaumaturge:metallurgy@2"
   ],
-  "row": 0,
+  "row": 2,
   "stages": [
     {
       "required_knowledge": [

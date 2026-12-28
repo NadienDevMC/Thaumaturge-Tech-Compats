@@ -77,10 +77,16 @@ public class InfusionJeiPlugin implements IModPlugin {
             return;
         }
         Map<IRecipeType<RecipeHolder<InfusionRecipe>>, List<RecipeHolder<InfusionRecipe>>> grouped = new LinkedHashMap<>();
-        for (RecipeHolder<InfusionRecipe> holder : InfusionTierTooltips.recipes().byType(TTRecipeTypes.INFUSION.get())) {
-            Block required = requiredMatrix(holder.value().resultItem().getItem());
+        for (RecipeHolder<?> any : InfusionTierTooltips.recipes().byType(TTRecipeTypes.INFUSION.get())) {
+            // Other mods (Gadomancy's disguise recipe) reuse this recipe type without being an InfusionRecipe
+            if (!(any.value() instanceof InfusionRecipe recipe)) {
+                continue;
+            }
+            Block required = requiredMatrix(recipe.resultItem().getItem());
             IRecipeType<RecipeHolder<InfusionRecipe>> type = required == null ? null : TYPES.get(required);
             if (type != null) {
+                @SuppressWarnings("unchecked")
+                RecipeHolder<InfusionRecipe> holder = (RecipeHolder<InfusionRecipe>) any;
                 grouped.computeIfAbsent(type, key -> new ArrayList<>()).add(holder);
                 MOVED.add(holder);
             }
